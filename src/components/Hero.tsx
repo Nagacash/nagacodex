@@ -7,7 +7,8 @@ import { BookingCta } from './BookingCta';
 import sound from '../lib/sound';
 const SkillsManualModal = lazy(() => import('./SkillsManualModal'));
 import { brandLogo } from '../lib/brand';
-import { OFFER_SECTION_INDEX, WORK_SECTION_INDEX } from '../content/homepageOffer';
+import { OFFER_SECTION_INDEX, STUDIO_SECTION_INDEX, WORK_SECTION_INDEX } from '../content/homepageOffer';
+import { contactEmail } from '../lib/seo';
 import { scrollToHashOrSection, scrollToSection } from '../lib/scrollNav';
 import operatorPortrait from '../assets/images/maurice-portrait.jpg';
 import operatorPortraitWebp from '../assets/images/maurice-portrait.webp';
@@ -133,6 +134,32 @@ export default function Hero() {
           Open Punani →
         </span>
       </a>
+
+      <div className="relative z-30 mt-2 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture bg-[#120f07] px-4 py-3 sm:px-5">
+        <a
+          href="#studio"
+          onClick={(event) => {
+            event.preventDefault();
+            sound.playClick();
+            scrollToSection(STUDIO_SECTION_INDEX);
+          }}
+          className="flex min-w-0 flex-1 flex-col gap-0.5"
+        >
+          <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">New // Naga Studio</span>
+          <span className="font-display font-extrabold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
+            A DAW with a console. The Mac preview is up.
+          </span>
+        </a>
+        <a
+          href="https://github.com/Nagacash/NAGA-STUDIO-Daw"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => sound.playClick()}
+          className="shrink-0 self-start inline-flex items-center justify-center min-h-10 px-4 rounded-md bg-culture text-[#120f07] font-mono text-[10px] tracking-widest uppercase hover:bg-[#e6c56a] transition-colors sm:self-center"
+        >
+          Download
+        </a>
+      </div>
 
       {/* 3. Central Core: Draggable Orb & Profile Hub */}
       <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center w-full max-w-5xl mx-auto overflow-y-auto overflow-x-hidden overscroll-contain py-4 sm:py-6">
@@ -332,7 +359,7 @@ export default function Hero() {
           <div className="flex gap-2 mt-1 normal-case tracking-normal">
             <a href="/impressum.html" className="hover:text-neutral-800 transition-colors">Impressum</a>
             <a href="/datenschutz.html" className="hover:text-neutral-800 transition-colors">Datenschutz</a>
-            <a href="mailto:chosenfewrecords@hotmail.de" className="hover:text-neutral-800 transition-colors">Contact</a>
+            <a href={`mailto:${contactEmail}`} className="hover:text-neutral-800 transition-colors">Contact</a>
           </div>
         </div>
 
@@ -344,7 +371,7 @@ export default function Hero() {
           <div className="flex flex-wrap gap-x-2 gap-y-0.5">
             <a href="/impressum.html" className="hover:text-neutral-900 transition-colors">Impressum</a>
             <a href="/datenschutz.html" className="hover:text-neutral-900 transition-colors">Datenschutz</a>
-            <a href="mailto:chosenfewrecords@hotmail.de" className="hover:text-neutral-900 transition-colors">Contact</a>
+            <a href={`mailto:${contactEmail}`} className="hover:text-neutral-900 transition-colors">Contact</a>
           </div>
         </div>
       </footer>

@@ -57,7 +57,7 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
   const numSections = sections.length;
 
   // Scroll distance mapped 1:1 to the GSAP timeline (pin starts at scroll 0)
-  const scrollDistance = 7700;
+  const scrollDistance = 8800;
   const maxWindowScroll = scrollDistance;
 
   const getIndexFromScroll = (scrollY: number) =>
@@ -261,7 +261,8 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
     gsap.set('#transition-section-7', { scale: 0.92, opacity: 0, y: 0, x: 0 }); // showcase
     gsap.set('#transition-section-8', { x: '100vw', opacity: 0 }); // ecosystem
     gsap.set('#transition-section-9', { x: '100vw', opacity: 0 }); // woodland
-    gsap.set('#transition-section-10', { scale: 0.92, opacity: 0, y: 0 }); // contact
+    gsap.set('#transition-section-10', { scale: 0.92, opacity: 0, y: 0, x: 0 }); // studio
+    gsap.set('#transition-section-11', { scale: 0.92, opacity: 0, y: 0 }); // contact
 
     // --- PHASE 1: HERO (0) -> OFFER (1) [0 -> 800] ---
     masterTimeline.to({}, { duration: 800 }, 0);
@@ -486,7 +487,7 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
       5650
     );
 
-    // --- PHASE 10: WOODLAND (9) -> CONTACT (10) [6300 -> 7000] ---
+    // --- PHASE 10: WOODLAND (9) -> STUDIO (10) [6300 -> 7000] ---
     masterTimeline.to({}, { duration: 700 }, 6300);
     masterTimeline.to('#transition-section-9', {
       x: '-100vw',
@@ -497,6 +498,20 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
       { scale: 0.92, opacity: 0 },
       { scale: 1.0, opacity: 1.0, ease: 'power2.out', duration: 650 },
       6350
+    );
+
+    // --- PHASE 11: STUDIO (10) -> CONTACT (11) [7400 -> 8100] ---
+    masterTimeline.to({}, { duration: 700 }, 7400);
+    masterTimeline.to('#transition-section-10', {
+      scale: 0.98,
+      opacity: 0,
+      ease: 'power2.inOut',
+      duration: 700,
+    }, 7400);
+    masterTimeline.fromTo('#transition-section-11',
+      { scale: 0.92, opacity: 0 },
+      { scale: 1.0, opacity: 1.0, ease: 'power2.out', duration: 650 },
+      7450
     );
 
     ScrollTrigger.refresh();

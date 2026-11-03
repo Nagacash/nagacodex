@@ -50,7 +50,8 @@ function getThemeFallback(idx: number): SectionTheme {
     case 7: return 'culture'; // showcase
     case 8: return 'culture'; // ecosystem
     case 9: return 'culture'; // woodland360
-    case 10: return 'none'; // contact
+    case 10: return 'culture'; // naga studio
+    case 11: return 'none'; // contact
     default: return 'none';
   }
 }

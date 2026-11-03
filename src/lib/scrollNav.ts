@@ -170,5 +170,6 @@ export function resolveKnownHash(hash: string): { id: string; index: number } | 
   if (id === 'offer') return { id: 'offer', index: 1 };
   if (id === 'case-studies') return { id: 'case-studies', index: 2 };
   if (id === 'truequill') return { id: 'truequill', index: 3 };
+  if (id === 'studio') return { id: 'studio', index: 10 };
   return null;
 }

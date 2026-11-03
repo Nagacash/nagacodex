@@ -10,11 +10,12 @@ export const sectionTimelineLabels = {
   7: 4900,
   8: 5600,
   9: 6300,
-  10: 7000,
+  10: 7100,
+  11: 8100,
 } as const;
 
 /** Matches HomePage TransitionSection children count. */
-export const sectionCount = 11;
+export const sectionCount = 12;
 
 /** Static accent colors — avoids DOM reads on every sidebar render */
 export const sectionAccentColors = [
@@ -28,6 +29,7 @@ export const sectionAccentColors = [
   '#D4A843', // showcase
   '#D4A843', // ecosystem
   '#D4A843', // woodland360
+  '#D4A843', // naga studio
   '#3B82F6', // contact
 ] as const;
 
@@ -42,7 +44,8 @@ export const sectionNavLabels = [
   '08 // SHOWCASE',
   '09 // ECOSYSTEM',
   '10 // PODCAST',
-  '11 // CONTACT',
+  '11 // STUDIO',
+  '12 // CONTACT',
 ] as const;
 
 export function getSectionAccentColor(index: number): string {

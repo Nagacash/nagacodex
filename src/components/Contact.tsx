@@ -4,7 +4,7 @@ import { Shield, Film, Shirt, Github, Instagram, Linkedin, ArrowUpRight, CheckCi
 import SoundToggle from './SoundToggle';
 import sound from '../lib/sound';
 import { scrollToSection } from '../lib/scrollNav';
-import { apparelUrl, linkedInUrl, nagaApparelInstagramUrl } from '../lib/seo';
+import { apparelUrl, contactEmail, linkedInUrl, nagaApparelInstagramUrl } from '../lib/seo';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -39,7 +39,7 @@ export default function Contact() {
   };
 
   const handleEmailCopy = () => {
-    navigator.clipboard.writeText('chosenfewrecords@hotmail.de');
+    navigator.clipboard.writeText(contactEmail);
     setCopied(true);
     sound.playBeep();
     setTimeout(() => setCopied(false), 2000);
@@ -102,7 +102,7 @@ export default function Contact() {
           <div className="flex flex-col font-mono text-sm p-5 sm:p-6 rounded-xl w-full md:w-auto md:min-w-[300px] min-w-0 glass border-neutral-200/40 hover:border-neutral-700/60 transition-colors duration-300">
             <span className="text-[9px] text-neutral-500 uppercase tracking-widest mb-2">EMAIL ME DIRECTLY</span>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              <span className="font-bold text-neutral-900 tracking-wide break-all text-sm sm:text-base">chosenfewrecords@hotmail.de</span>
+              <span className="font-bold text-neutral-900 tracking-wide break-all text-sm sm:text-base">{contactEmail}</span>
               <button
                 onClick={handleEmailCopy}
                 className="px-3 py-1 bg-neutral-900 hover:bg-neutral-800 border border-neutral-200 text-[9px] text-cyber rounded-sm font-bold uppercase tracking-wider transition-colors hover:border-neutral-700 active:scale-95 cursor-pointer"
@@ -154,7 +154,7 @@ export default function Contact() {
           
           {/* CTA 1: Cyber */}
           <motion.a
-            href="mailto:chosenfewrecords@hotmail.de?subject=Naga%20Codex%20-%20Cybersecurity%20Auditing"
+            href={`mailto:${contactEmail}?subject=Naga%20Codex%20-%20Cybersecurity%20Auditing`}
             onClick={() => sound.playClick()}
             onMouseMove={(e) => handleMagneticMove(1, e)}
             onMouseLeave={() => handleMagneticLeave(1)}
@@ -172,7 +172,7 @@ export default function Contact() {
 
           {/* CTA 2: Film */}
           <motion.a
-            href="mailto:chosenfewrecords@hotmail.de?subject=Naga%20Codex%20-%20AI%20Cinema%20Commission"
+            href={`mailto:${contactEmail}?subject=Naga%20Codex%20-%20AI%20Cinema%20Commission`}
             onClick={() => sound.playClick()}
             onMouseMove={(e) => handleMagneticMove(2, e)}
             onMouseLeave={() => handleMagneticLeave(2)}
@@ -190,7 +190,7 @@ export default function Contact() {
 
           {/* CTA 4: Web Dev */}
           <motion.a
-            href="mailto:chosenfewrecords@hotmail.de?subject=Naga%20Codex%20-%20Web%20Development%20Project"
+            href={`mailto:${contactEmail}?subject=Naga%20Codex%20-%20Web%20Development%20Project`}
             onClick={() => sound.playClick()}
             onMouseMove={(e) => handleMagneticMove(4, e)}
             onMouseLeave={() => handleMagneticLeave(4)}
@@ -267,8 +267,8 @@ export default function Contact() {
               </summary>
               <p className="mt-3 text-sm text-neutral-800 type-manifesto leading-relaxed">
                 Email{' '}
-                <a href="mailto:chosenfewrecords@hotmail.de" className="text-cyber hover:underline">
-                  chosenfewrecords@hotmail.de
+                <a href={`mailto:${contactEmail}`} className="text-cyber hover:underline">
+                  {contactEmail}
                 </a>{' '}
                 with your project type: security audit, AI film, web build, or wear collaboration.
               </p>

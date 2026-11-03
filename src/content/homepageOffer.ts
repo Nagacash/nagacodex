@@ -28,8 +28,11 @@ export const OFFER_SECTION_INDEX = 1;
 /** Section index of case studies. */
 export const CASE_STUDIES_SECTION_INDEX = 2;
 
-/** Contact section index after TrueQuill insert (hero…contact = 11 sections). */
-export const CONTACT_SECTION_INDEX = 10;
+/** Contact section index after the Naga Studio insert. */
+export const CONTACT_SECTION_INDEX = 11;
+
+/** Naga Studio DAW section, just before contact. */
+export const STUDIO_SECTION_INDEX = 10;
 
 /** Work grid section index (shifted after TrueQuill at index 3). */
 export const WORK_SECTION_INDEX = 5;

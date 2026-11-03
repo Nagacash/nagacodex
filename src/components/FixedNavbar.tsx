@@ -7,6 +7,7 @@ import { CONTACT_SECTION_INDEX } from '../content/homepageOffer';
 
 const sectionLinks = [
   ['HOME', 0],
+  ['STUDIO', 10],
   ['OFFER', 1],
   ['CASES', 2],
   ['TRUEQUILL', 3],

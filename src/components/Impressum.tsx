@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { scrollToSection } from '../lib/scrollNav';
+import { contactEmail } from '../lib/seo';
 import sound from '../lib/sound';
 
 export default function Impressum() {
@@ -40,10 +41,10 @@ export default function Impressum() {
             </h2>
             <div className="space-y-1 text-sm">
               <a
-                href="mailto:chosenfewrecords@hotmail.de"
+                href={`mailto:${contactEmail}`}
                 className="text-cyber hover:underline"
               >
-                E-Mail: chosenfewrecords@hotmail.de
+                E-Mail: {contactEmail}
               </a>
             </div>
           </div>

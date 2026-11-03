@@ -1,4 +1,5 @@
 import { SITE_UPDATED, SITE_UPDATED_LABEL } from '../lib/siteMeta';
+import { contactEmail } from '../lib/seo';
 
 /** Persistent legal links — TMG/DSGVO: easily reachable from every page state. */
 export default function LegalFooter() {
@@ -16,7 +17,7 @@ export default function LegalFooter() {
           Datenschutz
         </a>
         <span aria-hidden="true">·</span>
-        <a href="mailto:chosenfewrecords@hotmail.de" className="hover:text-neutral-300 transition-colors">
+        <a href={`mailto:${contactEmail}`} className="hover:text-neutral-300 transition-colors">
           Contact
         </a>
         <span aria-hidden="true">·</span>

@@ -16,7 +16,7 @@ export const linkedInUrl = 'https://de.linkedin.com/in/maurice-holda';
 
 export const nagaApparelInstagramUrl = 'https://www.instagram.com/naga_apparel/';
 
-export const contactEmail = 'chosenfewrecords@hotmail.de';
+export const contactEmail = 'maurice@nagacodex.cloud';
 
 export const priorityQueries = [
   'Maurice Holda AI Manager Hamburg',
