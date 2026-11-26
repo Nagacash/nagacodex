@@ -17,6 +17,7 @@ const sectionLinks = [
   ['SHOWCASE', 7],
   ['ECOSYSTEM', 8],
   ['PODCAST', 9],
+  ['RADIO', 11],
 ] as const;
 
 export default function FixedNavbar() {

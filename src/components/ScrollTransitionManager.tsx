@@ -262,7 +262,8 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
     gsap.set('#transition-section-8', { x: '100vw', opacity: 0 }); // ecosystem
     gsap.set('#transition-section-9', { x: '100vw', opacity: 0 }); // woodland
     gsap.set('#transition-section-10', { scale: 0.92, opacity: 0, y: 0, x: 0 }); // studio
-    gsap.set('#transition-section-11', { scale: 0.92, opacity: 0, y: 0 }); // contact
+    gsap.set('#transition-section-11', { scale: 0.92, opacity: 0, y: 0, x: 0 }); // radio
+    gsap.set('#transition-section-12', { scale: 0.92, opacity: 0, y: 0 }); // contact
 
     // --- PHASE 1: HERO (0) -> OFFER (1) [0 -> 800] ---
     masterTimeline.to({}, { duration: 800 }, 0);
@@ -500,7 +501,7 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
       6350
     );
 
-    // --- PHASE 11: STUDIO (10) -> CONTACT (11) [7400 -> 8100] ---
+    // --- PHASE 11: STUDIO (10) -> RADIO (11) [7400 -> 8100] ---
     masterTimeline.to({}, { duration: 700 }, 7400);
     masterTimeline.to('#transition-section-10', {
       scale: 0.98,
@@ -512,6 +513,20 @@ export default function ScrollTransitionManager({ children }: ScrollTransitionMa
       { scale: 0.92, opacity: 0 },
       { scale: 1.0, opacity: 1.0, ease: 'power2.out', duration: 650 },
       7450
+    );
+
+    // --- PHASE 12: RADIO (11) -> CONTACT (12) [8100 -> 8800] ---
+    masterTimeline.to({}, { duration: 700 }, 8100);
+    masterTimeline.to('#transition-section-11', {
+      scale: 0.98,
+      opacity: 0,
+      ease: 'power2.inOut',
+      duration: 700,
+    }, 8100);
+    masterTimeline.fromTo('#transition-section-12',
+      { scale: 0.92, opacity: 0 },
+      { scale: 1.0, opacity: 1.0, ease: 'power2.out', duration: 650 },
+      8150
     );
 
     ScrollTrigger.refresh();

@@ -21,6 +21,7 @@ const ShowcaseCarousel = lazy(() => import('../components/ShowcaseCarousel'));
 const StudioEcosystem = lazy(() => import('../components/StudioEcosystem'));
 const Woodland360Section = lazy(() => import('../components/Woodland360Section'));
 const NagaStudioSection = lazy(() => import('../components/NagaStudioSection'));
+const NagaRadioSection = lazy(() => import('../components/NagaRadioSection'));
 const Contact = lazy(() => import('../components/Contact'));
 const CookieBanner = lazy(() => import('../components/CookieBanner'));
 
@@ -193,7 +194,13 @@ export default function HomePage() {
                   </Suspense>
                 </TransitionSection>
 
-                <TransitionSection id="contact" transitionType="push-fade" accentColor="#3B82F6" index={11}>
+                <TransitionSection id="radio" transitionType="scale-blur" accentColor="#D4A843" index={11}>
+                  <Suspense fallback={<SectionFallback />}>
+                    <NagaRadioSection />
+                  </Suspense>
+                </TransitionSection>
+
+                <TransitionSection id="contact" transitionType="push-fade" accentColor="#3B82F6" index={12}>
                   <Suspense fallback={<SectionFallback />}>
                     <Contact />
                   </Suspense>

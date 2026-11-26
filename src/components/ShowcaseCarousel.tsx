@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import sound from '../lib/sound';
-import listeneuropeImg from '../assets/images/showcase/listeneurope.png';
 import glamourAcademyImg from '../assets/images/showcase/glamour-academy.jpg';
 import mesoskinImg from '../assets/images/showcase/mesoskin-hamburg.webp';
 import wildeMuschelImg from '../assets/images/showcase/wilde-muschel.jpg';
@@ -102,13 +101,6 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     image: openSeoLiteImg,
   },
   // ── CLIENT WORK ──────────────────────────────────────────────────────────
-  {
-    id: 'listeneurope',
-    name: 'Listen Europe',
-    shortDesc: 'AI radio station & music generator platform',
-    url: 'https://www.listeneurope.com/',
-    image: listeneuropeImg,
-  },
   {
     id: 'glamour-academy',
     name: 'Glamour Academy',
