@@ -1,0 +1,17 @@
+{
+  "targets": [
+    {
+      "account": {
+        "kind": "connected-account",
+        "version": 1,
+        "backend": "default",
+        "platform": "bluesky",
+        "accountId": "mock-account-1"
+      }
+    }
+  ],
+  "content": {
+    "text": "Hello from Social SDK"
+  },
+  "idempotencyKey": "quickstart-1"
+}

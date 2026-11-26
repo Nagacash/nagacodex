@@ -4,6 +4,8 @@ import HomePage from './pages/HomePage';
 
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
+const SocialLoginPage = lazy(() => import('./pages/SocialLoginPage'));
+const SocialPostPage = lazy(() => import('./pages/SocialPostPage'));
 
 function PageFallback({ label }: { label: string }) {
   return (
@@ -33,6 +35,22 @@ export default function App() {
           element={
             <Suspense fallback={<PageFallback label="certificates" />}>
               <CertificatesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/social/login"
+          element={
+            <Suspense fallback={<PageFallback label="social login" />}>
+              <SocialLoginPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/social/post"
+          element={
+            <Suspense fallback={<PageFallback label="social post" />}>
+              <SocialPostPage />
             </Suspense>
           }
         />

@@ -9,5 +9,5 @@ import p7 from './truequillLogoParts/part7';
 import p8 from './truequillLogoParts/part8';
 import p9 from './truequillLogoParts/part9';
 import p10 from './truequillLogoParts/part10';
-const truequillLogo = ('data:image/png;base64,' + p0 + p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10) as const;
+const truequillLogo = 'data:image/png;base64,' + p0 + p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10;
 export default truequillLogo;
