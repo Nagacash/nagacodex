@@ -28,8 +28,8 @@ export const OFFER_SECTION_INDEX = 1;
 /** Section index of case studies. */
 export const CASE_STUDIES_SECTION_INDEX = 2;
 
-/** Contact section index after the Naga Studio insert. */
-export const CONTACT_SECTION_INDEX = 11;
+/** Contact section index: last of 13 sections, after Naga Radio (index 11). */
+export const CONTACT_SECTION_INDEX = 12;
 
 /** Naga Studio DAW section, just before contact. */
 export const STUDIO_SECTION_INDEX = 10;
