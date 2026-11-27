@@ -282,10 +282,10 @@ export default function Hero() {
           <div className="lg:col-span-8 flex flex-col gap-5 justify-center">
             <div className="flex flex-col gap-4 rounded-xl glass p-5 sm:p-7">
               <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#E8EDF5] leading-tight">
-                AI workflows and web products for teams with work to get done.
+                I build AI workflows that turn client inquiries into sent proposals, with you approving every send.
               </h1>
               <p className="type-manifesto text-sm sm:text-base text-[#C5CEDC] leading-relaxed max-w-xl">
-                I build inquiry-to-proposal workflows and custom web tools for agencies, studios and small businesses. You work directly with me, from scope to handover.
+                One workflow in your business, built for agencies, studios and small teams. You work directly with me, from scope to handover.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 pt-1 w-full">
                 <div className="w-full sm:flex-1 min-w-0">

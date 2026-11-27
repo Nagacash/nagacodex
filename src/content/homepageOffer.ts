@@ -13,10 +13,10 @@ export type HomepageOfferConfig = {
 };
 
 export const homepageOffer: HomepageOfferConfig = {
-  bookingUrl: null,
-  callDurationMinutes: null,
+  bookingUrl: 'https://calendly.com/sonic13-ch',
+  callDurationMinutes: 20,
   deliveryBusinessDays: null,
-  priceEur: null,
+  priceEur: 1690,
   showTaxWording: false,
   includePostHandoverSupport: false,
   includeHostingExclusionLine: false,
