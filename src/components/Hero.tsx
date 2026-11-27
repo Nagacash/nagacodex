@@ -121,7 +121,7 @@ export default function Hero() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => sound.playClick()}
-        className="relative z-30 mt-3 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture/70 bg-[#0F1929]/95 px-4 py-3 sm:px-5 shadow-[0_0_36px_-10px_rgba(212,168,67,0.9)] hover:border-culture transition-colors"
+        className="[@media(max-height:700px)]:hidden relative z-30 mt-3 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture/70 bg-[#0F1929]/95 px-4 py-3 sm:px-5 shadow-[0_0_36px_-10px_rgba(212,168,67,0.9)] hover:border-culture transition-colors"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">Product // Punani AI</span>
@@ -135,7 +135,7 @@ export default function Hero() {
         </span>
       </a>
 
-      <div className="relative z-30 mt-2 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture bg-[#120f07] px-4 py-3 sm:px-5">
+      <div className="[@media(max-height:700px)]:hidden relative z-30 mt-2 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture bg-[#120f07] px-4 py-3 sm:px-5">
         <a
           href="#studio"
           onClick={(event) => {
