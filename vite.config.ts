@@ -1,11 +1,23 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+// Serve /blog/<slug> from its static file in `vite preview`, as Vercel does.
+const blogPreview: Plugin = {
+  name: 'blog-preview',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const match = req.url?.match(/^(\/blog(?:\/[a-z0-9-]+)?)\/?(\?.*)?$/);
+      if (match) req.url = `${match[1]}/index.html${match[2] ?? ''}`;
+      next();
+    });
+  },
+};
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), blogPreview],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

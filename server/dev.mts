@@ -15,6 +15,8 @@ const vite = await createViteServer({
   appType: 'custom',
 });
 
+// The blog is static: dev serves the last `npm run build` output.
+app.use('/blog', express.static('dist/blog'));
 app.use(vite.middlewares);
 
 app.use('*', async (req, res, next) => {

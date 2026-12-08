@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { contactEmail } from '../src/lib/seo.ts';
 
 const SITE = 'https://www.nagacodex.cloud';
 const FONTS =
@@ -39,6 +40,9 @@ export function parsePost(file: string, source: string): Post {
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
 function page(title: string, description: string, url: string, main: string, type = 'website', jsonLd?: object) {
   return `<!doctype html>
 <html lang="en">
@@ -58,26 +62,64 @@ function page(title: string, description: string, url: string, main: string, typ
 <link rel="icon" href="/logo.png">
 <link rel="stylesheet" href="${FONTS.replace(/&/g, '&amp;')}">
 <style>
-body{margin:0;background:#070D1A;color:#E8EDF5;font:18px/1.7 Outfit,system-ui,sans-serif;overflow-wrap:break-word}
-header,main,footer{max-width:44rem;margin:0 auto;padding:1.5rem}
-a{color:#00FF88}
-h1,h2,h3{font-family:Syne,sans-serif;line-height:1.25}
-pre,code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:#0F1929}
-pre{padding:1rem;overflow-x:auto}
+:root{--bg:#070D1A;--surface:#0F1929;--text:#E8EDF5;--muted:#8B9BB4;--gold:#D4A843;--green:#00FF88;--line:rgba(255,255,255,.1);--mono:"JetBrains Mono",ui-monospace,monospace;--display:Syne,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) radial-gradient(ellipse 100% 60% at 50% -10%,rgba(0,255,136,.07),transparent 55%) no-repeat;color:var(--text);font:1.125rem/1.7 Outfit,system-ui,sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line)}
+.wrap{width:100%;max-width:46rem;margin:0 auto;padding-inline:1.25rem}
+.bar .wrap,footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;max-width:64rem}
+.bar .wrap{padding-block:.85rem}
+.brand{display:flex;align-items:center;gap:.75rem;color:var(--text);text-decoration:none;font:800 1.15rem/1 var(--display)}
+.brand img{height:44px;width:auto}
+.brand b{color:var(--gold)}
+nav{display:flex;gap:.25rem}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;font:.7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+nav a[aria-current]{color:var(--green)}
+main{flex:1;padding-block:3.5rem 4rem}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.75rem,7vw,3.25rem);font-weight:800;letter-spacing:-.02em;margin:0 0 1rem}
+h2{font-size:1.45rem;margin:2.75rem 0 .75rem}
+.lead{font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+time{font:.8rem var(--mono);color:var(--muted)}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.posts li{position:relative;padding:1.5rem;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
+.posts li:hover,.posts li:focus-within{border-color:var(--gold)}
+.posts h2{margin:.35rem 0 .5rem}
+.posts h2 a{color:var(--text);text-decoration:none}
+.posts h2 a::after{content:"";position:absolute;inset:0}
+.posts p{margin:0;color:var(--muted)}
+article header{border-bottom:2px solid var(--gold);padding-bottom:1.5rem;margin-bottom:2rem}
+article header .lead{margin:0 0 1rem}
+li::marker{color:var(--gold)}
+strong{color:#fff}
+pre,code{font-family:var(--mono);font-size:.875em;background:var(--surface);border-radius:6px}
+code{padding:.1em .35em}
+pre{padding:1.1rem;overflow-x:auto;border:1px solid var(--line)}
+pre code{padding:0;font-size:1em}
+blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:3px solid var(--gold);color:var(--muted)}
 img{max-width:100%;height:auto}
-table{display:block;overflow-x:auto}
-header,footer{display:flex;gap:1.5rem;flex-wrap:wrap}
-time,footer{color:#8B9BB4;font-size:.9rem}
-ul.posts{list-style:none;padding:0}
+table{display:block;overflow-x:auto;border-collapse:collapse}
+td,th{border:1px solid var(--line);padding:.5rem .75rem;text-align:left}
+.cta{margin-top:3.5rem;padding:1.5rem;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
+.cta h2{margin:0 0 .5rem}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:6px;background:var(--gold);color:#120f07;font:.75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+footer{border-top:1px solid var(--line);padding-block:1.5rem;font-size:.9rem;color:var(--muted)}
+footer a{color:var(--muted);margin-right:1.25rem}
 </style>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
-<header><a href="/">Naga Codex</a><a href="/blog">Blog</a></header>
-<main>
+<div class="bar"><div class="wrap">
+<a class="brand" href="/"><img src="/logo.png" alt="" width="37" height="44"><span>NAGA <b>CODEX</b></span></a>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/blog" aria-current="page">Blog</a><a href="/skills">Skills</a><a href="mailto:${contactEmail}">Contact</a></nav>
+</div></div>
+<main class="wrap">
 ${main}
 </main>
-<footer><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/blog/rss.xml">RSS</a></footer>
+<footer><div class="wrap"><span>Naga Codex, Hamburg</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/blog/rss.xml">RSS</a></span></div></footer>
 </body>
 </html>
 `;
@@ -106,7 +148,7 @@ export function buildBlog(root: string, includeDrafts = false) {
         `${post.title} | Naga Codex`,
         post.description,
         url,
-        `<article>\n<h1>${escape(post.title)}</h1>\n<time datetime="${post.date}">${post.date}</time>\n${marked.parse(post.body, { async: false })}</article>`,
+        `<article>\n<header><h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<time datetime="${post.date}">${formatDate(post.date)}</time></header>\n${marked.parse(post.body, { async: false })}</article>\n<aside class="cta"><h2>Need help securing your AI setup?</h2><p>Tell us what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
         'article',
         {
           '@context': 'https://schema.org',
@@ -125,12 +167,12 @@ export function buildBlog(root: string, includeDrafts = false) {
     ? `<ul class="posts">${posts
         .map(
           (post) =>
-            `<li><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><time datetime="${post.date}">${post.date}</time><p>${escape(post.description)}</p></li>`,
+            `<li><time datetime="${post.date}">${formatDate(post.date)}</time><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></li>`,
         )
         .join('\n')}</ul>`
     : '<p>First posts coming soon.</p>';
   const intro = 'Practical notes on AI, AI agents and cyber security.';
-  write('blog/index.html', page('Blog | Naga Codex', intro, `${SITE}/blog`, `<h1>Blog</h1>\n<p>${intro}</p>\n${list}`));
+  write('blog/index.html', page('Blog | Naga Codex', intro, `${SITE}/blog`, `<h1>Blog</h1>\n<p class="lead">${intro}</p>\n${list}`));
 
   write(
     'blog/rss.xml',
@@ -144,6 +186,12 @@ ${posts
   .join('\n')}
 </channel></rss>
 `,
+  );
+
+  // Only unknown /blog URLs reach this: every other path is rewritten to the app (vercel.json).
+  write(
+    '404.html',
+    page('Post not found | Naga Codex', intro, `${SITE}/blog`, '<h1>Post not found</h1>\n<p class="lead">This post does not exist or is not published yet.</p>\n<a class="button" href="/blog">See all posts</a>'),
   );
 
   const sitemap = path.join(dist, 'sitemap.xml');
