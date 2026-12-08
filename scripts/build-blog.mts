@@ -119,7 +119,9 @@ time{font:.8rem var(--mono);color:var(--muted)}
 .cover{margin-top:1.75rem;border:1px solid rgba(212,168,67,.35);border-radius:12px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin:0;font:.8rem var(--mono);color:var(--muted)}
 .meta img{margin-right:-.75rem}
-.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;font-size:.95rem}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-bottom:1rem;padding:0 1.1rem;border:1px solid var(--gold);border-radius:6px;color:var(--text);font-size:.95rem;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--gold);color:#120f07}
+.back-end{margin-top:2.5rem}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:2rem 0}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .facts dt{font-size:.9rem;color:var(--muted)}
@@ -187,7 +189,7 @@ export function buildBlog(root: string, includeDrafts = false) {
         `${post.title} | Naga Codex`,
         post.description,
         url,
-        `<article>\n<header><a class="back" href="/blog">All posts</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}</article>\n<aside class="cta"><h2>Want AI working in your business?</h2><p>Tell us what you want to build, or what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
+        `<article>\n<header><a class="back" href="/blog"><span aria-hidden="true">←</span>Back to blog</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}<a class="back back-end" href="/blog"><span aria-hidden="true">←</span>Back to blog</a></article>\n<aside class="cta"><h2>Want AI working in your business?</h2><p>Tell us what you want to build, or what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
         'article',
         {
           '@context': 'https://schema.org',
