@@ -52,6 +52,10 @@ Punani AI ran as an interactive terminal session. OpenCode ran with `opencode ru
 
 **Both succeeded.** Each added `src/slug.js` and `test/slug.test.js`, changed nothing else, and passed all 4 tests. The two functions behave the same.
 
+![Terminal window showing npm test passing 4 of 4 after a run of OpenCode on the same task](/blog-images/punani-opencode-test-run.jpg)
+
+*Screenshot of a second OpenCode run on the same task and model, 8 December 2026, in a fresh copy of the project. Its final `npm test` output matches the table above.*
+
 **Where OpenCode did better:** it finished without asking for anything. Punani AI stopped once to ask for approval before running `npm test`.
 
 **Where Punani AI did better:** it finished sooner, 28 seconds against 111. The two were timed slightly differently (OpenCode's figure includes start-up), and a single run on a free model says little about speed.
@@ -62,7 +66,13 @@ One small task cannot show which tool writes better code, and we make no such cl
 
 During testing, Punani AI's first run wrote its files into the home folder instead of the project copy. We removed those files. The cause: when `punani` was started from the home folder, it treated the whole home folder as the project, so it could write there.
 
-The fix was written on 8 December 2026 in the Punani AI repository. When the project is the home folder or a folder above it, Punani AI now warns at start and asks for approval before file and shell actions, unless you answer "always" for the session. The fix is on a branch, and we have not confirmed that the published npm package includes it.
+The fix was written on 8 December 2026 in the Punani AI repository. When the project is the home folder or a folder above it, Punani AI now warns at start and asks for approval before file and shell actions, unless you answer "always" for the session.
+
+![Terminal window after starting punani from the home folder, showing the warning that every file and shell action asks first](/blog-images/punani-home-warning.png)
+
+*Punani AI 1.1.3 started from the home folder, with the fix installed. It shows the warning and suggests `punani -C <dir>`.*
+
+The fix is not in the published npm package yet. `punani-powerd` 1.1.3 on npm does not include the warning, so `npm i -g punani-powerd` installs the version without the fix.
 
 ## Where Punani AI is different
 
