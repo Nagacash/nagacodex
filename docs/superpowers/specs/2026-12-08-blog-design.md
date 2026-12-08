@@ -27,7 +27,7 @@ Mass-generated thin posts. Slowing down or changing the existing site.
 - Look: dark background, green accent and fonts from the main site; header links home; footer links Impressum and Datenschutz.
 - No analytics, cookies or client JavaScript on blog pages.
 - A "Blog" link in the main site's navigation.
-- A missing or invalid `title`, `description` or `date` fails the build.
+- A missing or invalid `title`, `description`, `date` or `keywords` fails the build. The first keyword must appear in the title, description and text.
 
 ## SEO fix included
 `nagacodex.cloud` redirects to `www.nagacodex.cloud`, but canonical tags, `og:url`, the sitemap and `robots.txt` name the address without `www`. Change them to `https://www.nagacodex.cloud`.

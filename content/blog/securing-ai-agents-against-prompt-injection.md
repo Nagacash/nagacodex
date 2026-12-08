@@ -3,6 +3,8 @@ title: Securing AI agents against prompt injection
 description: How prompt injection hijacks AI agents that read email and web pages, and the controls that limit the damage.
 date: 2026-12-08
 draft: true
+keywords: prompt injection, AI agent security, LLM security
+cover: /blog-images/prompt-injection-cover.svg
 ---
 
 An AI agent reads text and acts on it. If an attacker can put text in front of the agent, they can try to steer what it does. That is prompt injection.

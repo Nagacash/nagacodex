@@ -10,7 +10,7 @@ const SITE = 'https://www.nagacodex.cloud';
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=JetBrains+Mono&family=Syne:wght@700;800&display=swap';
 
-export type Post = { slug: string; title: string; description: string; date: string; draft: boolean; body: string };
+export type Post = { slug: string; title: string; description: string; date: string; draft: boolean; body: string; cover?: string; keywords: string[] };
 
 export function parsePost(file: string, source: string): Post {
   const slug = path.basename(file, '.md');
@@ -26,7 +26,7 @@ export function parsePost(file: string, source: string): Post {
         return [line.slice(0, at).trim(), line.slice(at + 1).trim().replace(/^(["'])(.*)\1$/, '$2')];
       }),
   );
-  for (const key of ['title', 'description', 'date']) {
+  for (const key of ['title', 'description', 'date', 'keywords']) {
     if (!meta[key]) throw new Error(`${file}: missing "${key}"`);
   }
   const { title, description, date } = meta;
@@ -34,11 +34,34 @@ export function parsePost(file: string, source: string): Post {
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
     throw new Error(`${file}: "date" must be a real date as YYYY-MM-DD`);
   }
-  return { slug, title, description, date, draft: meta.draft === 'true', body: match[2] };
+  // The first keyword is the main search phrase: search and AI engines must find it where it counts.
+  const keywords = meta.keywords.split(',').map((word) => word.trim()).filter(Boolean);
+  const main = keywords[0]?.toLowerCase();
+  if (!main) throw new Error(`${file}: missing "keywords"`);
+  for (const [place, text] of [['title', title], ['description', description], ['text', match[2]]]) {
+    if (!text.toLowerCase().includes(main)) throw new Error(`${file}: main keyword "${keywords[0]}" is missing from the ${place}`);
+  }
+  return { keywords, slug, title, description, date, draft: meta.draft === 'true', body: match[2], cover: meta.cover };
 }
 
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// A line `::youtube <id> <title>` becomes a link that loads the player only when clicked,
+// so nothing is requested from YouTube before the reader asks for it.
+export const embedVideos = (markdown: string) =>
+  markdown.replace(
+    /^::youtube ([\w-]{11}) (.+)$/gm,
+    (_, id: string, title: string) =>
+      `<a class="video" href="https://www.youtube.com/watch?v=${id}" data-id="${id}" data-title="${escape(title)}"><b>Play video</b><span>${escape(title)}</span><small>Plays via YouTube. Pressing play shares data with Google.</small></a>`,
+  );
+
+const VIDEO_SCRIPT = `<script>document.addEventListener('click',function(e){var a=e.target.closest('a.video');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title=a.dataset.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f)})</script>`;
+
+const readingTime = (body: string) => `${Math.max(1, Math.round(body.split(/\s+/).length / 200))} min read`;
+
+const coverImage = (post: Post, className: string) =>
+  post.cover ? `<img class="${className}" src="${escape(post.cover)}" alt="" width="1200" height="500">` : '';
 
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
@@ -67,7 +90,7 @@ function page(title: string, description: string, url: string, main: string, typ
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) radial-gradient(ellipse 100% 60% at 50% -10%,rgba(0,255,136,.07),transparent 55%) no-repeat;color:var(--text);font:1.125rem/1.7 Outfit,system-ui,sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:var(--green);text-underline-offset:.2em}
 a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.bar{border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:rgba(7,13,26,.92);backdrop-filter:blur(12px)}
 .wrap{width:100%;max-width:46rem;margin:0 auto;padding-inline:1.25rem}
 .bar .wrap,footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;max-width:64rem}
 .bar .wrap{padding-block:.85rem}
@@ -80,19 +103,29 @@ nav a:hover{color:var(--text)}
 nav a[aria-current]{color:var(--green)}
 main{flex:1;padding-block:3.5rem 4rem}
 h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(1.75rem,7vw,3.25rem);font-weight:800;letter-spacing:-.02em;margin:0 0 1rem}
+h1{font-size:clamp(1.75rem,5.5vw,2.75rem);font-weight:800;letter-spacing:-.02em;margin:0 0 1rem}
 h2{font-size:1.45rem;margin:2.75rem 0 .75rem}
 .lead{font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
 time{font:.8rem var(--mono);color:var(--muted)}
-.posts{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
-.posts li{position:relative;padding:1.5rem;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem}
+.posts li{position:relative;overflow:hidden;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
 .posts li:hover,.posts li:focus-within{border-color:var(--gold)}
+.posts div{padding:1.25rem 1.5rem 1.5rem}
 .posts h2{margin:.35rem 0 .5rem}
 .posts h2 a{color:var(--text);text-decoration:none}
 .posts h2 a::after{content:"";position:absolute;inset:0}
-.posts p{margin:0;color:var(--muted)}
-article header{border-bottom:2px solid var(--gold);padding-bottom:1.5rem;margin-bottom:2rem}
-article header .lead{margin:0 0 1rem}
+.posts h2 + p{margin:0;color:var(--muted)}
+.thumb,.cover{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
+.cover{margin-top:1.75rem;border:1px solid rgba(212,168,67,.35);border-radius:12px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin:0;font:.8rem var(--mono);color:var(--muted)}
+.meta img{margin-right:-.75rem}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:2rem 0}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.facts dt{font-size:.9rem;color:var(--muted)}
+.facts dd{margin:0;font:800 1.6rem/1.3 var(--display);color:var(--gold)}
+article header{margin-bottom:2rem}
+article header .lead{margin:0 0 1.25rem}
 li::marker{color:var(--gold)}
 strong{color:#fff}
 pre,code{font-family:var(--mono);font-size:.875em;background:var(--surface);border-radius:6px}
@@ -106,6 +139,11 @@ td,th{border:1px solid var(--line);padding:.5rem .75rem;text-align:left}
 .cta{margin-top:3.5rem;padding:1.5rem;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
 .cta h2{margin:0 0 .5rem}
 .button{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:6px;background:var(--gold);color:#120f07;font:.75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.video{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;width:100%;aspect-ratio:16/9;margin:1.5rem 0;padding:1rem;border:1px solid var(--gold);border-radius:10px;background:var(--surface);text-align:center;text-decoration:none;color:var(--text)}
+.video b{padding:.6rem 1.1rem;border-radius:6px;background:var(--gold);color:#120f07}
+.video small{color:var(--muted);font-size:.8rem;line-height:1.4}
+iframe.video{padding:0}
+@media(max-width:600px){.bar{position:static}main{padding-block:2rem 3rem}}
 footer{border-top:1px solid var(--line);padding-block:1.5rem;font-size:.9rem;color:var(--muted)}
 footer a{color:var(--muted);margin-right:1.25rem}
 </style>
@@ -120,6 +158,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${main}
 </main>
 <footer><div class="wrap"><span>Naga Codex, Hamburg</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/blog/rss.xml">RSS</a></span></div></footer>
+${main.includes('class="video"') ? VIDEO_SCRIPT : ''}
 </body>
 </html>
 `;
@@ -148,12 +187,14 @@ export function buildBlog(root: string, includeDrafts = false) {
         `${post.title} | Naga Codex`,
         post.description,
         url,
-        `<article>\n<header><h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<time datetime="${post.date}">${formatDate(post.date)}</time></header>\n${marked.parse(post.body, { async: false })}</article>\n<aside class="cta"><h2>Need help securing your AI setup?</h2><p>Tell us what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
+        `<article>\n<header><a class="back" href="/blog">All posts</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}</article>\n<aside class="cta"><h2>Want AI working in your business?</h2><p>Tell us what you want to build, or what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
         'article',
         {
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
           headline: post.title,
+          keywords: post.keywords.join(', '),
+          ...(post.cover ? { image: `${SITE}${post.cover}` } : {}),
           description: post.description,
           datePublished: post.date,
           mainEntityOfPage: url,
@@ -167,7 +208,7 @@ export function buildBlog(root: string, includeDrafts = false) {
     ? `<ul class="posts">${posts
         .map(
           (post) =>
-            `<li><time datetime="${post.date}">${formatDate(post.date)}</time><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></li>`,
+            `<li>${coverImage(post, 'thumb')}<div><p class="meta"><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></div></li>`,
         )
         .join('\n')}</ul>`
     : '<p>First posts coming soon.</p>';
