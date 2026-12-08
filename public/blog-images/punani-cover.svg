@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="system-ui,sans-serif">
+<defs><radialGradient id="a" cx=".15" cy="0" r=".8"><stop stop-color="#D4A843" stop-opacity=".28"/><stop offset="1" stop-color="#D4A843" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".85" cy="1" r=".7"><stop stop-color="#00FF88" stop-opacity=".22"/><stop offset="1" stop-color="#00FF88" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="500" fill="#0A1320"/>
+<rect width="1200" height="500" fill="url(#a)"/><rect width="1200" height="500" fill="url(#b)"/>
+<g font-family="monospace" font-size="30" fill="#E8EDF5">
+<text x="620" y="150" fill="#8B9BB4">$ punani</text>
+<text x="620" y="200" fill="#00FF88">→ read src/greet.js</text>
+<text x="620" y="245" fill="#D4A843">? edit src/greet.js   y once · n reject</text>
+<text x="620" y="290" fill="#00FF88">→ npm test   ✔ all tests pass</text>
+</g>
+<text x="70" y="300" font-size="150" font-weight="800" letter-spacing="-5" fill="#E8EDF5">Punani AI</text>
+<text x="80" y="362" font-size="34" fill="#D4A843">free coding agent · made in Hamburg</text>
+</svg>
