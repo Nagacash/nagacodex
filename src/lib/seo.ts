@@ -1,4 +1,4 @@
-export const siteUrl = 'https://nagacodex.cloud';
+export const siteUrl = 'https://www.nagacodex.cloud';
 
 export const siteName = 'Naga Codex';
 

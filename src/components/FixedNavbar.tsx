@@ -76,6 +76,14 @@ export default function FixedNavbar() {
             SKILLS
           </Link>
 
+          <a
+            href="/blog"
+            onClick={() => sound.playClick()}
+            className="relative font-mono text-[9px] tracking-[0.14em] uppercase transition-colors cursor-pointer px-2 py-2 min-h-[44px] flex items-center justify-center shrink-0 text-[#8B9BB4] hover:text-[#E8EDF5]"
+          >
+            BLOG
+          </a>
+
           <button
             type="button"
             onClick={() => {
