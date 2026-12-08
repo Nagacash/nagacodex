@@ -103,6 +103,13 @@ export default function Hero() {
               <Github className="w-3.5 h-3.5 text-[#D4A843] group-hover:scale-110 transition-transform" />
               <span className="underline decoration-neutral-300 hover:decoration-[#D4A843] transition-ui">EXPLORE WORK</span>
             </button>
+            <a
+              href="/blog"
+              onClick={() => sound.playClick()}
+              className="text-cyber underline underline-offset-4 hover:text-white transition-colors"
+            >
+              READ THE BLOG
+            </a>
             <div className="flex items-center gap-1.5">
               <Shield className="w-3 h-3 text-[#8B9BB4]" />
               <span>SEC_SYSTEM_ACTIVE</span>
@@ -116,50 +123,88 @@ export default function Hero() {
         </div>
       </div>
 
-      <a
-        href="https://punani.agency"
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => sound.playClick()}
-        className="[@media(max-height:700px)]:hidden relative z-30 mt-3 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture/70 bg-[#0F1929]/95 px-4 py-3 sm:px-5 shadow-[0_0_36px_-10px_rgba(212,168,67,0.9)] hover:border-culture transition-colors"
-      >
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">Product // Punani AI</span>
-          <span className="block font-display font-extrabold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
-            Cursor-level coding agent for the CLI and the browser. Free. $0 lock-in.
-          </span>
-          <span className="font-mono text-[10px] text-[#C5CEDC]">npm i -g punani-powerd</span>
-        </span>
-        <span className="shrink-0 self-start font-mono text-[10px] tracking-widest uppercase text-culture sm:self-center">
-          Open Punani →
-        </span>
-      </a>
-
-      <div className="[@media(max-height:700px)]:hidden relative z-30 mt-2 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture bg-[#120f07] px-4 py-3 sm:px-5">
+      <div className="[@media(max-height:700px)]:hidden relative z-30 mt-3 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-culture bg-[#0d0c09] p-3 sm:px-5">
         <a
-          href="#studio"
-          onClick={(event) => {
-            event.preventDefault();
-            sound.playClick();
-            scrollToSection(STUDIO_SECTION_INDEX);
-          }}
-          className="flex min-w-0 flex-1 flex-col gap-0.5"
-        >
-          <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">New // Naga Studio</span>
-          <span className="font-display font-extrabold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
-            A DAW with a console. The Mac preview is up.
-          </span>
-        </a>
-        <a
-          href="https://github.com/Nagacash/NAGA-STUDIO-Daw"
+          href="https://aura.nagacodex.cloud/"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => sound.playClick()}
-          className="shrink-0 self-start inline-flex items-center justify-center min-h-10 px-4 rounded-md bg-culture text-[#120f07] font-mono text-[10px] tracking-widest uppercase hover:bg-[#e6c56a] transition-colors sm:self-center"
+          className="flex min-w-0 flex-1 flex-col gap-1"
         >
-          Download
+          <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">New // AURA voice agent</span>
+          <span className="font-display font-extrabold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
+            An AI voice receptionist that answers every call.
+          </span>
+          <span className="font-sans text-xs text-[#C5CEDC]">Books appointments, captures leads, hands urgent calls to a person.</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase text-culture">Try AURA →</span>
         </a>
+        <video
+          className="w-full sm:w-44 aspect-video shrink-0 rounded-md border border-culture/40 bg-black"
+          controls
+          playsInline
+          preload="none"
+          poster="/aura-poster.jpg"
+          aria-label="AURA voice agent video"
+        >
+          <source src="https://ik.imagekit.io/bambi/nagacodex/aura/aura-voice-agent.mp4" type="video/mp4" />
+        </video>
       </div>
+
+      <div className="[@media(max-height:700px)]:hidden relative z-30 mt-3 w-full max-w-5xl mx-auto shrink-0 grid gap-2 sm:grid-cols-2">
+        <a
+          href="https://punani.agency"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => sound.playClick()}
+          className="relative pointer-events-auto flex flex-col justify-between gap-2 rounded-xl border border-culture/70 bg-[#0F1929]/95 px-4 py-3 sm:px-5 shadow-[0_0_36px_-10px_rgba(212,168,67,0.9)] hover:border-culture transition-colors"
+        >
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">Product // Punani AI</span>
+            <span className="block font-display font-extrabold text-base text-[#E8EDF5] tracking-tight">
+              Cursor-level coding agent for the CLI and the browser. Free. $0 lock-in.
+            </span>
+            <span className="font-mono text-[10px] text-[#C5CEDC]">npm i -g punani-powerd</span>
+          </span>
+          <span className="shrink-0 self-start font-mono text-[10px] tracking-widest uppercase text-culture">
+            Open Punani →
+          </span>
+        </a>
+
+        <div className="relative pointer-events-auto flex flex-col justify-between gap-2 rounded-xl border border-culture bg-[#120f07] px-4 py-3 sm:px-5">
+          <a
+            href="#studio"
+            onClick={(event) => {
+              event.preventDefault();
+              sound.playClick();
+              scrollToSection(STUDIO_SECTION_INDEX);
+            }}
+            className="flex min-w-0 flex-1 flex-col gap-0.5"
+          >
+            <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-culture">New // Naga Studio</span>
+            <span className="font-display font-extrabold text-base text-[#E8EDF5] tracking-tight">
+              A DAW with a console. The Mac preview is up.
+            </span>
+          </a>
+          <a
+            href="https://github.com/Nagacash/NAGA-STUDIO-Daw"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => sound.playClick()}
+            className="shrink-0 self-start inline-flex items-center justify-center min-h-10 px-4 rounded-md bg-culture text-[#120f07] font-mono text-[10px] tracking-widest uppercase hover:bg-[#e6c56a] transition-colors"
+          >
+            Download
+          </a>
+        </div>
+      </div>
+
+      <a
+        href="/blog"
+        onClick={() => sound.playClick()}
+        className="md:hidden relative z-30 mt-2 w-full max-w-5xl mx-auto shrink-0 pointer-events-auto flex items-center justify-between gap-3 min-h-11 rounded-xl border border-cyber/40 bg-[#0F1929]/95 px-4 sm:px-5 font-sans text-sm text-[#E8EDF5] hover:border-cyber transition-colors"
+      >
+        <span>Blog: AI, agents and cyber security</span>
+        <span className="font-mono text-[10px] tracking-widest uppercase text-cyber">Read</span>
+      </a>
 
       {/* 3. Central Core: Draggable Orb & Profile Hub */}
       <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center w-full max-w-5xl mx-auto overflow-y-auto overflow-x-hidden overscroll-contain py-4 sm:py-6">

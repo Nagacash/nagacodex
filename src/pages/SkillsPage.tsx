@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Copy, Check, Github, ArrowLeft, Shield, Terminal } from 'lucide-react';
 import skillsData from '../../website-data/skills.json';
+import nagaSkills from '../../website-data/naga-skills.json';
 import sound from '../lib/sound';
 
 type SkillsPayload = typeof skillsData;
@@ -117,7 +118,7 @@ export default function SkillsPage() {
 
       <main className="relative z-10">
         {/* Full-bleed hero — brand + one line + CTA + dominant visual */}
-        <section className="relative min-h-[min(92dvh,920px)] flex flex-col justify-end overflow-hidden">
+        <section className="relative min-h-[min(62dvh,620px)] flex flex-col justify-end overflow-hidden">
           <div className="absolute inset-0" aria-hidden>
             {heroVideoOk ? (
               <video
@@ -184,6 +185,30 @@ export default function SkillsPage() {
             </div>
           </div>
         </section>
+
+        <Section id="our-skills" title="Skills we built">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {nagaSkills.map((skill) => (
+              <li key={skill.repo}>
+                <a
+                  href={`https://github.com/Nagacash/${skill.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sound.playClick()}
+                  className="flex h-full flex-col gap-2 rounded-lg border border-culture/30 bg-surface/60 p-5 hover:border-culture transition-colors"
+                >
+                  <span className="font-mono text-[11px] text-cyber">{skill.area}</span>
+                  <h3 className="font-display font-bold text-lg text-white">{skill.name}</h3>
+                  <p className="font-sans text-sm text-text-muted leading-relaxed">{skill.description}</p>
+                  <span className="mt-auto pt-2 inline-flex items-center gap-2 font-mono text-[11px] text-culture">
+                    <Github className="w-3.5 h-3.5" /> View on GitHub
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
 
         {/* Pipeline visual plane */}
         <section

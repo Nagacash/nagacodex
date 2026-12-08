@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "narrative-film-direction",
+    "name": "Narrative Film Direction",
+    "area": "AI film",
+    "description": "Direct AI-generated narrative film: master shot, coverage, 180° rule, eyelines and editing grammar."
+  },
+  {
+    "repo": "character-continuity-skill",
+    "name": "Character Continuity",
+    "area": "AI film",
+    "description": "Keep a character the same person across every shot: casting, drift diagnosis, continuity sheets and an audit script."
+  },
+  {
+    "repo": "social-post-forge",
+    "name": "Social Post Forge",
+    "area": "Content",
+    "description": "Turn a podcast, article or business into platform-native posts for LinkedIn, Instagram, X and TikTok."
+  },
+  {
+    "repo": "search-visibility-engineering",
+    "name": "Search Visibility Engineering",
+    "area": "SEO and AI search",
+    "description": "Audit pages, generate schema and report visibility for Google, Bing, ChatGPT, Perplexity and AI Overviews."
+  },
+  {
+    "repo": "prove-it",
+    "name": "Prove It",
+    "area": "Agent reliability",
+    "description": "Catch an agent that says it is done when it is not: ten failure modes and a verification protocol."
+  },
+  {
+    "repo": "naga-codex-real-engineers",
+    "name": "Real Engineers",
+    "area": "Engineering",
+    "description": "Eight skills for disciplined engineering: align, context, TDD, review, verify, debug and ship."
+  },
+  {
+    "repo": "NagaCodex-cyber-security",
+    "name": "Cyber Security",
+    "area": "Security",
+    "description": "Defensive consulting skills: authorized AppSec, AI and MCP hardening, GDPR and NIS2, incident response."
+  },
+  {
+    "repo": "nagacodex-factory-skill",
+    "name": "Factory",
+    "area": "Engineering",
+    "description": "A repeatable production workflow that takes a coding agent from idea to working software."
+  }
+]
