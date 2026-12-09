@@ -118,8 +118,8 @@ export default function SkillsPage() {
 
       <main className="relative z-10">
         {/* Full-bleed hero — brand + one line + CTA + dominant visual */}
-        <section className="relative min-h-[min(62dvh,620px)] flex flex-col justify-end overflow-hidden">
-          <div className="absolute inset-0" aria-hidden>
+        <section className="relative min-h-[min(62dvh,620px)] flex flex-col justify-end">
+          <div className="absolute inset-0 overflow-hidden" aria-hidden>
             {heroVideoOk ? (
               <video
                 className="absolute inset-0 w-full h-full object-cover skills-hero-media"
