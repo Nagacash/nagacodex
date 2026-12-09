@@ -13,8 +13,8 @@ export type HomepageOfferConfig = {
 };
 
 export const homepageOffer: HomepageOfferConfig = {
-  bookingUrl: 'https://calendly.com/sonic13-ch',
-  callDurationMinutes: 20,
+  bookingUrl: 'https://cal.com/nagacodex-ogbut4/30min',
+  callDurationMinutes: 30,
   deliveryBusinessDays: null,
   priceEur: 1690,
   showTaxWording: false,

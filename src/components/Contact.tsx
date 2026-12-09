@@ -121,7 +121,7 @@ export default function Contact() {
         {/* Book a call — primary CTA */}
         <div className="pt-8 border-t border-white/10">
           <a
-            href="https://calendly.com/sonic13-ch"
+            href="https://cal.com/nagacodex-ogbut4/30min"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => sound.playClick()}
@@ -133,14 +133,14 @@ export default function Contact() {
                 <span className="font-mono text-[9px] text-cyber tracking-[0.3em] uppercase font-bold">Available now</span>
               </div>
               <h3 className="font-display font-black text-2xl sm:text-3xl text-[#E8EDF5] tracking-tight uppercase leading-none">
-                Book a free 20-min call
+                Book a free 30-min call
               </h3>
               <p className="font-mono text-[10px] text-[#8B9BB4] uppercase tracking-wider">
-                20-minute call. No deck required.
+                30-minute call. No deck required.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              <span className="font-mono text-[9px] text-[#8B9BB4] uppercase tracking-wider hidden sm:block">calendly.com/sonic13-ch</span>
+              <span className="font-mono text-[9px] text-[#8B9BB4] uppercase tracking-wider hidden sm:block">cal.com/nagacodex-ogbut4/30min</span>
               <span className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyber text-black font-display font-extrabold text-sm uppercase tracking-widest group-hover:bg-[#00DD77] transition-colors active:scale-95">
                 Book now
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
