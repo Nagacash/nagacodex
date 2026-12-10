@@ -2,6 +2,7 @@
 title: Prompt injection in email-reading AI agents: a checklist for small businesses
 description: Prompt injection can turn an AI agent that reads your email against your business. What it is, how the EchoLeak flaw hit Microsoft 365 Copilot, and a 10-point checklist.
 date: 2026-12-10
+cover: /blog-images/prompt-injection-email-cover.svg
 keywords: prompt injection, AI agent email security, prompt injection small business
 ---
 
