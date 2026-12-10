@@ -8,7 +8,7 @@ const blogPreview: Plugin = {
   name: 'blog-preview',
   configurePreviewServer(server) {
     server.middlewares.use((req, _res, next) => {
-      const match = req.url?.match(/^(\/blog(?:\/[a-z0-9-]+)?)\/?(\?.*)?$/);
+      const match = req.url?.match(/^(\/blog(?:\/(?:de|fr))?(?:\/[a-z0-9-]+)?)\/?(\?.*)?$/);
       if (match) req.url = `${match[1]}/index.html${match[2] ?? ''}`;
       next();
     });

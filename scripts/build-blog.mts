@@ -1,4 +1,5 @@
-// Builds the static blog into dist/blog from content/blog/*.md.
+// Builds the static blog into dist/blog from content/blog (English), content/blog/de and content/blog/fr.
+// Each language has its own index, RSS feed and post URLs: /blog, /blog/de, /blog/fr.
 // Preview drafts locally with: BLOG_DRAFTS=1 npm run build
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -10,9 +11,102 @@ const SITE = 'https://www.nagacodex.cloud';
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=JetBrains+Mono&family=Syne:wght@700;800&display=swap';
 
-export type Post = { slug: string; title: string; description: string; date: string; draft: boolean; body: string; cover?: string; keywords: string[] };
+export const LANGS = ['en', 'de', 'fr'] as const;
+export type Lang = (typeof LANGS)[number];
 
-export function parsePost(file: string, source: string): Post {
+type Ui = {
+  htmlLang: string;
+  locale: string;
+  name: string;
+  back: string;
+  readMin: string;
+  intro: string;
+  empty: string;
+  blogTitle: string;
+  ctaTitle: string;
+  ctaText: string;
+  ctaButton: string;
+  seeAll: string;
+  notFoundTitle: string;
+  notFoundText: string;
+  footer: string;
+  language: string;
+  nav: { home: string; blog: string; skills: string; contact: string };
+};
+
+const UI: Record<Lang, Ui> = {
+  en: {
+    htmlLang: 'en',
+    locale: 'en-GB',
+    name: 'English',
+    back: 'Back to blog',
+    readMin: 'min read',
+    intro: 'Practical notes on AI, AI agents and cyber security.',
+    empty: 'First posts coming soon.',
+    blogTitle: 'Blog',
+    ctaTitle: 'Want AI working in your business?',
+    ctaText: 'Tell us what you want to build, or what your agents can access and what worries you.',
+    ctaButton: 'Email Naga Codex',
+    seeAll: 'See all posts',
+    notFoundTitle: 'Post not found',
+    notFoundText: 'This post does not exist or is not published yet.',
+    footer: 'Naga Codex, Hamburg',
+    language: 'Language',
+    nav: { home: 'Home', blog: 'Blog', skills: 'Skills', contact: 'Contact' },
+  },
+  de: {
+    htmlLang: 'de',
+    locale: 'de-DE',
+    name: 'Deutsch',
+    back: 'Zurück zum Blog',
+    readMin: 'Min. Lesezeit',
+    intro: 'Praxisnotizen zu KI, KI-Agenten und Cybersicherheit.',
+    empty: 'Die ersten Beiträge folgen bald.',
+    blogTitle: 'Blog',
+    ctaTitle: 'Soll KI in Ihrem Unternehmen arbeiten?',
+    ctaText: 'Sagen Sie uns, was Sie bauen möchten, worauf Ihre Agenten zugreifen sollen und was Ihnen Sorgen macht.',
+    ctaButton: 'E-Mail an Naga Codex',
+    seeAll: 'Alle Beiträge ansehen',
+    notFoundTitle: 'Beitrag nicht gefunden',
+    notFoundText: 'Dieser Beitrag existiert nicht oder ist noch nicht veröffentlicht.',
+    footer: 'Naga Codex, Hamburg',
+    language: 'Sprache',
+    nav: { home: 'Start', blog: 'Blog', skills: 'Skills', contact: 'Kontakt' },
+  },
+  fr: {
+    htmlLang: 'fr',
+    locale: 'fr-FR',
+    name: 'Français',
+    back: 'Retour au blog',
+    readMin: 'min de lecture',
+    intro: 'Notes pratiques sur l’IA, les agents IA et la cybersécurité.',
+    empty: 'Premiers articles bientôt.',
+    blogTitle: 'Blog',
+    ctaTitle: 'Voulez-vous que l’IA travaille dans votre entreprise ?',
+    ctaText: 'Dites-nous ce que vous voulez construire, à quoi vos agents peuvent accéder et ce qui vous inquiète.',
+    ctaButton: 'Écrire à Naga Codex',
+    seeAll: 'Voir tous les articles',
+    notFoundTitle: 'Article introuvable',
+    notFoundText: 'Cet article n’existe pas ou n’est pas encore publié.',
+    footer: 'Naga Codex, Hamburg',
+    language: 'Langue',
+    nav: { home: 'Accueil', blog: 'Blog', skills: 'Skills', contact: 'Contact' },
+  },
+};
+
+export type Post = {
+  slug: string;
+  lang: Lang;
+  title: string;
+  description: string;
+  date: string;
+  draft: boolean;
+  body: string;
+  cover?: string;
+  keywords: string[];
+};
+
+export function parsePost(file: string, source: string, lang: Lang = 'en'): Post {
   const slug = path.basename(file, '.md');
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error(`${file}: use only a-z, 0-9 and hyphens in the file name`);
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -41,7 +135,7 @@ export function parsePost(file: string, source: string): Post {
   for (const [place, text] of [['title', title], ['description', description], ['text', match[2]]]) {
     if (!text.toLowerCase().includes(main)) throw new Error(`${file}: main keyword "${keywords[0]}" is missing from the ${place}`);
   }
-  return { keywords, slug, title, description, date, draft: meta.draft === 'true', body: match[2], cover: meta.cover };
+  return { keywords, slug, lang, title, description, date, draft: meta.draft === 'true', body: match[2], cover: meta.cover };
 }
 
 const escape = (text: string) =>
@@ -58,30 +152,58 @@ export const embedVideos = (markdown: string) =>
 
 const VIDEO_SCRIPT = `<script>document.addEventListener('click',function(e){var a=e.target.closest('a.video');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title=a.dataset.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f)})</script>`;
 
-const readingTime = (body: string) => `${Math.max(1, Math.round(body.split(/\s+/).length / 200))} min read`;
+const readingTime = (body: string, lang: Lang) =>
+  `${Math.max(1, Math.round(body.split(/\s+/).length / 200))} ${UI[lang].readMin}`;
 
 const coverImage = (post: Post, className: string) =>
   post.cover ? `<img class="${className}" src="${escape(post.cover)}" alt="" width="1200" height="500">` : '';
 
-const formatDate = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const formatDate = (date: string, lang: Lang) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString(UI[lang].locale, { dateStyle: 'long', timeZone: 'UTC' });
 
-function page(title: string, description: string, url: string, main: string, type = 'website', jsonLd?: object) {
+// Site-relative base of a language's blog: /blog for English, /blog/de and /blog/fr for the others.
+const basePath = (lang: Lang) => (lang === 'en' ? '/blog' : `/blog/${lang}`);
+const outDir = (lang: Lang) => basePath(lang).slice(1);
+
+// Language switcher: one link per language the page exists in.
+const switcher = (current: Lang, links: Partial<Record<Lang, string>>) =>
+  `<nav class="langs" aria-label="${escape(UI[current].language)}">${LANGS.filter((l) => links[l])
+    .map((l) => `<a href="${links[l]}" hreflang="${l}"${l === current ? ' aria-current="page"' : ''}>${UI[l].name}</a>`)
+    .join('')}</nav>`;
+
+type PageOptions = {
+  title: string;
+  description: string;
+  url: string;
+  main: string;
+  lang: Lang;
+  type?: string;
+  jsonLd?: object;
+  alternates?: Partial<Record<Lang, string>>;
+};
+
+function page({ title, description, url, main, lang, type = 'website', jsonLd, alternates = {} }: PageOptions) {
+  const ui = UI[lang];
+  const hreflang = [
+    ...LANGS.filter((l) => alternates[l]).map((l) => `<link rel="alternate" hreflang="${l}" href="${alternates[l]}">`),
+    ...(alternates.en ? [`<link rel="alternate" hreflang="x-default" href="${alternates.en}">`] : []),
+  ].join('\n');
   return `<!doctype html>
-<html lang="en">
+<html lang="${ui.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${url}">
+${hreflang}
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Naga Codex Blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Naga Codex Blog" href="${basePath(lang)}/rss.xml">
 <link rel="icon" href="/logo.png">
 <link rel="stylesheet" href="${FONTS.replace(/&/g, '&amp;')}">
 <style>
@@ -101,6 +223,9 @@ nav{display:flex;gap:.25rem}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;font:.7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--text)}
 nav a[aria-current]{color:var(--green)}
+.langs{flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem}
+.langs a{display:flex;align-items:center;min-height:36px;padding:0 .75rem;border:1px solid var(--line);border-radius:6px;font:.75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.langs a[aria-current]{border-color:var(--gold);color:var(--text)}
 main{flex:1;padding-block:3.5rem 4rem}
 h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance}
 h1{font-size:clamp(1.75rem,5.5vw,2.75rem);font-weight:800;letter-spacing:-.02em;margin:0 0 1rem}
@@ -154,12 +279,12 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <body>
 <div class="bar"><div class="wrap">
 <a class="brand" href="/"><img src="/logo.png" alt="" width="37" height="44"><span>NAGA <b>CODEX</b></span></a>
-<nav aria-label="Primary"><a href="/">Home</a><a href="/blog" aria-current="page">Blog</a><a href="/skills">Skills</a><a href="mailto:${contactEmail}">Contact</a></nav>
+<nav aria-label="Primary"><a href="/">${ui.nav.home}</a><a href="${basePath(lang)}" aria-current="page">${ui.nav.blog}</a><a href="/skills">${ui.nav.skills}</a><a href="mailto:${contactEmail}">${ui.nav.contact}</a></nav>
 </div></div>
 <main class="wrap">
 ${main}
 </main>
-<footer><div class="wrap"><span>Naga Codex, Hamburg</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/blog/rss.xml">RSS</a></span></div></footer>
+<footer><div class="wrap"><span>${ui.footer}</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="${basePath(lang)}/rss.xml">RSS</a></span></div></footer>
 ${main.includes('class="video"') ? VIDEO_SCRIPT : ''}
 </body>
 </html>
@@ -169,11 +294,18 @@ ${main.includes('class="video"') ? VIDEO_SCRIPT : ''}
 export function buildBlog(root: string, includeDrafts = false) {
   const source = path.join(root, 'content/blog');
   const dist = path.join(root, 'dist');
-  const posts = readdirSync(source)
-    .filter((name) => name.endsWith('.md') && !name.startsWith('.'))
-    .map((name) => parsePost(name, readFileSync(path.join(source, name), 'utf8')))
-    .filter((post) => includeDrafts || !post.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const posts: Post[] = [];
+  for (const lang of LANGS) {
+    const dir = lang === 'en' ? source : path.join(source, lang);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir)) {
+      if (!name.endsWith('.md') || name.startsWith('.')) continue;
+      const post = parsePost(path.join(lang === 'en' ? '' : lang, name), readFileSync(path.join(dir, name), 'utf8'), lang);
+      if (includeDrafts || !post.draft) posts.push(post);
+    }
+  }
+  const byDate = (a: Post, b: Post) => b.date.localeCompare(a.date);
 
   const write = (file: string, content: string) => {
     const target = path.join(dist, file);
@@ -181,67 +313,100 @@ export function buildBlog(root: string, includeDrafts = false) {
     writeFileSync(target, content);
   };
 
+  // Where each post exists, per language: used by the language switcher and hreflang tags.
+  const relativeOf = (slug: string) =>
+    Object.fromEntries(posts.filter((p) => p.slug === slug).map((p) => [p.lang, `${basePath(p.lang)}/${slug}`])) as Partial<Record<Lang, string>>;
+  const absoluteOf = (slug: string) =>
+    Object.fromEntries(Object.entries(relativeOf(slug)).map(([l, p]) => [l, `${SITE}${p}`])) as Partial<Record<Lang, string>>;
+
   for (const post of posts) {
-    const url = `${SITE}/blog/${post.slug}`;
+    const ui = UI[post.lang];
+    const base = basePath(post.lang);
+    const url = `${SITE}${base}/${post.slug}`;
     write(
-      `blog/${post.slug}/index.html`,
-      page(
-        `${post.title} | Naga Codex`,
-        post.description,
+      `${outDir(post.lang)}/${post.slug}/index.html`,
+      page({
+        title: `${post.title} | Naga Codex`,
+        description: post.description,
         url,
-        `<article>\n<header><a class="back" href="/blog"><span aria-hidden="true">←</span>Back to blog</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}<a class="back back-end" href="/blog"><span aria-hidden="true">←</span>Back to blog</a></article>\n<aside class="cta"><h2>Want AI working in your business?</h2><p>Tell us what you want to build, or what your agents can access and what worries you.</p><a class="button" href="mailto:${contactEmail}">Email Naga Codex</a></aside>`,
-        'article',
-        {
+        lang: post.lang,
+        type: 'article',
+        alternates: absoluteOf(post.slug),
+        main: `<article>\n${switcher(post.lang, relativeOf(post.slug))}<header><a class="back" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date, post.lang)}</time><span>${readingTime(post.body, post.lang)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}<a class="back back-end" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a></article>\n<aside class="cta"><h2>${ui.ctaTitle}</h2><p>${ui.ctaText}</p><a class="button" href="mailto:${contactEmail}">${ui.ctaButton}</a></aside>`,
+        jsonLd: {
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
           headline: post.title,
           keywords: post.keywords.join(', '),
+          inLanguage: ui.htmlLang,
           ...(post.cover ? { image: `${SITE}${post.cover}` } : {}),
           description: post.description,
           datePublished: post.date,
           mainEntityOfPage: url,
           author: { '@type': 'Organization', name: 'Naga Codex', url: SITE },
         },
-      ),
+      }),
     );
   }
 
-  const list = posts.length
-    ? `<ul class="posts">${posts
-        .map(
-          (post) =>
-            `<li>${coverImage(post, 'thumb')}<div><p class="meta"><time datetime="${post.date}">${formatDate(post.date)}</time><span>${readingTime(post.body)}</span></p><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></div></li>`,
-        )
-        .join('\n')}</ul>`
-    : '<p>First posts coming soon.</p>';
-  const intro = 'Practical notes on AI, AI agents and cyber security.';
-  write('blog/index.html', page('Blog | Naga Codex', intro, `${SITE}/blog`, `<h1>Blog</h1>\n<p class="lead">${intro}</p>\n${list}`));
+  const indexAlternates = Object.fromEntries(LANGS.map((l) => [l, `${SITE}${basePath(l)}`])) as Partial<Record<Lang, string>>;
+  const indexLinks = Object.fromEntries(LANGS.map((l) => [l, basePath(l)])) as Partial<Record<Lang, string>>;
 
-  write(
-    'blog/rss.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Naga Codex Blog</title><link>${SITE}/blog</link><description>${intro}</description>
-${posts
+  for (const lang of LANGS) {
+    const ui = UI[lang];
+    const langPosts = posts.filter((p) => p.lang === lang).sort(byDate);
+    const list = langPosts.length
+      ? `<ul class="posts">${langPosts
+          .map(
+            (post) =>
+              `<li>${coverImage(post, 'thumb')}<div><p class="meta"><time datetime="${post.date}">${formatDate(post.date, lang)}</time><span>${readingTime(post.body, lang)}</span></p><h2><a href="${basePath(lang)}/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></div></li>`,
+          )
+          .join('\n')}</ul>`
+      : `<p>${ui.empty}</p>`;
+    write(
+      `${outDir(lang)}/index.html`,
+      page({
+        title: `${ui.blogTitle} | Naga Codex`,
+        description: ui.intro,
+        url: `${SITE}${basePath(lang)}`,
+        lang,
+        alternates: indexAlternates,
+        main: `${switcher(lang, indexLinks)}<h1>${ui.blogTitle}</h1>\n<p class="lead">${ui.intro}</p>\n${list}`,
+      }),
+    );
+    write(
+      `${outDir(lang)}/rss.xml`,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Naga Codex Blog</title><link>${SITE}${basePath(lang)}</link><description>${ui.intro}</description>
+${langPosts
   .map(
     (post) =>
-      `<item><title>${escape(post.title)}</title><link>${SITE}/blog/${post.slug}</link><guid>${SITE}/blog/${post.slug}</guid><pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escape(post.description)}</description></item>`,
+      `<item><title>${escape(post.title)}</title><link>${SITE}${basePath(lang)}/${post.slug}</link><guid>${SITE}${basePath(lang)}/${post.slug}</guid><pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escape(post.description)}</description></item>`,
   )
   .join('\n')}
 </channel></rss>
 `,
-  );
+    );
+  }
 
   // Only unknown /blog URLs reach this: every other path is rewritten to the app (vercel.json).
+  const en = UI.en;
   write(
     '404.html',
-    page('Post not found | Naga Codex', intro, `${SITE}/blog`, '<h1>Post not found</h1>\n<p class="lead">This post does not exist or is not published yet.</p>\n<a class="button" href="/blog">See all posts</a>'),
+    page({
+      title: `${en.notFoundTitle} | Naga Codex`,
+      description: en.intro,
+      url: `${SITE}/blog`,
+      lang: 'en',
+      main: `<h1>${en.notFoundTitle}</h1>\n<p class="lead">${en.notFoundText}</p>\n<a class="button" href="/blog">${en.seeAll}</a>`,
+    }),
   );
 
   const sitemap = path.join(dist, 'sitemap.xml');
   if (existsSync(sitemap)) {
     const entries = [
-      `  <url><loc>${SITE}/blog</loc></url>`,
-      ...posts.map((post) => `  <url><loc>${SITE}/blog/${post.slug}</loc><lastmod>${post.date}</lastmod></url>`),
+      ...LANGS.map((l) => `  <url><loc>${SITE}${basePath(l)}</loc></url>`),
+      ...posts.map((post) => `  <url><loc>${SITE}${basePath(post.lang)}/${post.slug}</loc><lastmod>${post.date}</lastmod></url>`),
     ].join('\n');
     writeFileSync(sitemap, readFileSync(sitemap, 'utf8').replace('</urlset>', `${entries}\n</urlset>`));
   }
