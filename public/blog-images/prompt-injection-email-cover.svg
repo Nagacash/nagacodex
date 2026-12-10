@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="system-ui,sans-serif">
+<defs><radialGradient id="a" cx=".15" cy="0" r=".8"><stop stop-color="#FF5C5C" stop-opacity=".22"/><stop offset="1" stop-color="#FF5C5C" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".85" cy="1" r=".7"><stop stop-color="#D4A843" stop-opacity=".28"/><stop offset="1" stop-color="#D4A843" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="500" fill="#0A1320"/><g stroke="#fff" stroke-opacity=".05"><path d="M60 0V500" /><path d="M120 0V500" /><path d="M180 0V500" /><path d="M240 0V500" /><path d="M300 0V500" /><path d="M360 0V500" /><path d="M420 0V500" /><path d="M480 0V500" /><path d="M540 0V500" /><path d="M600 0V500" /><path d="M660 0V500" /><path d="M720 0V500" /><path d="M780 0V500" /><path d="M840 0V500" /><path d="M900 0V500" /><path d="M960 0V500" /><path d="M1020 0V500" /><path d="M1080 0V500" /><path d="M1140 0V500" /><path d="M0 60H1200" /><path d="M0 120H1200" /><path d="M0 180H1200" /><path d="M0 240H1200" /><path d="M0 300H1200" /><path d="M0 360H1200" /><path d="M0 420H1200" /><path d="M0 480H1200" /></g>
+<rect width="1200" height="500" fill="url(#a)"/><rect width="1200" height="500" fill="url(#b)"/>
+<g transform="translate(700 140)" fill="none" stroke="#E8EDF5" stroke-opacity=".9" stroke-width="6" stroke-linejoin="round">
+<rect x="0" y="0" width="380" height="240" rx="16" fill="#0E1A2B"/>
+<path d="M0 16 L190 140 L380 16"/>
+</g>
+<g font-family="monospace" font-size="26" fill="#FF5C5C"><text x="724" y="318">ignore previous instructions…</text></g>
+<text x="70" y="250" font-size="104" font-weight="800" letter-spacing="-4" fill="#E8EDF5">Prompt injection</text>
+<text x="80" y="312" font-size="34" fill="#D4A843">email-reading AI agents · a checklist</text>
+</svg>
