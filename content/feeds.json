@@ -1,0 +1,8 @@
+[
+  { "name": "Andrej Karpathy", "source": "YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw" },
+  { "name": "Greg Isenberg", "source": "YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw" },
+  { "name": "Garry Tan", "source": "YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkCwv67-HTCzIhxLG8aHOQQ" },
+  { "name": "a16z", "source": "YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQ1VQj-37kl2yS_VUhfQHsw" },
+  { "name": "Peter Steinberger", "source": "Blogs", "url": "https://steipete.me/rss.xml" },
+  { "name": "Naga Codex", "source": "Blogs", "url": "https://www.nagacodex.cloud/blog/rss.xml" }
+]
