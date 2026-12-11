@@ -1,0 +1,22 @@
+name: Refresh feed
+
+# Redeploys the site every day so the build re-fetches the feed sources.
+# Needs the repo secret VERCEL_DEPLOY_HOOK (Vercel: Project > Settings > Git > Deploy Hooks).
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK secret is not set" >&2
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK"
