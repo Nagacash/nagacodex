@@ -16,6 +16,8 @@ export type Lang = (typeof LANGS)[number];
 
 type Ui = {
   htmlLang: string;
+  comments: string;
+  loadComments: string;
   locale: string;
   name: string;
   back: string;
@@ -37,6 +39,8 @@ type Ui = {
 const UI: Record<Lang, Ui> = {
   en: {
     htmlLang: 'en',
+    comments: 'Comments',
+    loadComments: 'Load comments',
     locale: 'en-GB',
     name: 'English',
     back: 'Back to blog',
@@ -56,6 +60,8 @@ const UI: Record<Lang, Ui> = {
   },
   de: {
     htmlLang: 'de',
+    comments: 'Kommentare',
+    loadComments: 'Kommentare laden',
     locale: 'de-DE',
     name: 'Deutsch',
     back: 'Zurück zum Blog',
@@ -75,6 +81,8 @@ const UI: Record<Lang, Ui> = {
   },
   fr: {
     htmlLang: 'fr',
+    comments: 'Commentaires',
+    loadComments: 'Charger les commentaires',
     locale: 'fr-FR',
     name: 'Français',
     back: 'Retour au blog',
@@ -151,6 +159,13 @@ export const embedVideos = (markdown: string) =>
   );
 
 const VIDEO_SCRIPT = `<script>document.addEventListener('click',function(e){var a=e.target.closest('a.video');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title=a.dataset.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f)})</script>`;
+
+// Giscus comments are stored as GitHub Discussions. The widget loads only after the reader presses the button.
+// Requires the Giscus GitHub app installed on the repo, and Discussions enabled.
+const COMMENTS_SCRIPT = `<script>document.getElementById('load-comments').addEventListener('click',function(e){var b=e.currentTarget;var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';var a={'data-repo':'Nagacash/nagacodex','data-repo-id':'R_kgDOS_ffkg','data-category':'General','data-category-id':'DIC_kwDOS_ffks4DNPj9','data-mapping':'pathname','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'transparent_dark','data-lang':b.dataset.lang};for(var k in a)s.setAttribute(k,a[k]);document.getElementById('giscus').appendChild(s);b.remove()})</script>`;
+
+const commentsSection = (lang: Lang) =>
+  `<section class="comments" aria-labelledby="comments-title"><h2 id="comments-title">${UI[lang].comments}</h2><button type="button" id="load-comments" class="button" data-lang="${UI[lang].htmlLang}">${UI[lang].loadComments}</button><div id="giscus"></div></section>`;
 
 const readingTime = (body: string, lang: Lang) =>
   `${Math.max(1, Math.round(body.split(/\s+/).length / 200))} ${UI[lang].readMin}`;
@@ -264,6 +279,7 @@ img{max-width:100%;height:auto}
 table{display:block;overflow-x:auto;border-collapse:collapse}
 td,th{border:1px solid var(--line);padding:.5rem .75rem;text-align:left}
 .cta{margin-top:3.5rem;padding:1.5rem;border:1px solid rgba(212,168,67,.35);border-radius:10px;background:var(--surface)}
+.comments{margin-top:3rem}.comments h2{margin:0 0 1rem}#giscus{margin-top:1.5rem}
 .cta h2{margin:0 0 .5rem}
 .button{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:6px;background:var(--gold);color:#120f07;font:.75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .video{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;width:100%;aspect-ratio:16/9;margin:1.5rem 0;padding:1rem;border:1px solid var(--gold);border-radius:10px;background:var(--surface);text-align:center;text-decoration:none;color:var(--text)}
@@ -286,6 +302,7 @@ ${main}
 </main>
 <footer><div class="wrap"><span>${ui.footer}</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="${basePath(lang)}/rss.xml">RSS</a></span></div></footer>
 ${main.includes('class="video"') ? VIDEO_SCRIPT : ''}
+${main.includes('id="load-comments"') ? COMMENTS_SCRIPT : ''}
 </body>
 </html>
 `;
@@ -332,7 +349,7 @@ export function buildBlog(root: string, includeDrafts = false) {
         lang: post.lang,
         type: 'article',
         alternates: absoluteOf(post.slug),
-        main: `<article>\n${switcher(post.lang, relativeOf(post.slug))}<header><a class="back" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date, post.lang)}</time><span>${readingTime(post.body, post.lang)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}<a class="back back-end" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a></article>\n<aside class="cta"><h2>${ui.ctaTitle}</h2><p>${ui.ctaText}</p><a class="button" href="mailto:${contactEmail}">${ui.ctaButton}</a></aside>`,
+        main: `<article>\n${switcher(post.lang, relativeOf(post.slug))}<header><a class="back" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a>\n<h1>${escape(post.title)}</h1>\n<p class="lead">${escape(post.description)}</p>\n<p class="meta"><img src="/logo.png" alt="" width="24" height="28"><span>Naga Codex</span><time datetime="${post.date}">${formatDate(post.date, post.lang)}</time><span>${readingTime(post.body, post.lang)}</span></p>\n${coverImage(post, 'cover')}</header>\n${marked.parse(embedVideos(post.body), { async: false })}<a class="back back-end" href="${base}"><span aria-hidden="true">←</span>${ui.back}</a></article>\n${commentsSection(post.lang)}\n<aside class="cta"><h2>${ui.ctaTitle}</h2><p>${ui.ctaText}</p><a class="button" href="mailto:${contactEmail}">${ui.ctaButton}</a></aside>`,
         jsonLd: {
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
