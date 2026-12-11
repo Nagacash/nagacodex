@@ -1,22 +1,36 @@
 name: Refresh feed
 
-# Redeploys the site every day so the build re-fetches the feed sources.
-# Needs the repo secret VERCEL_DEPLOY_HOOK (Vercel: Project > Settings > Git > Deploy Hooks).
+# Once a day: fetch the feed sources and commit public/feed.json to main.
+# That commit makes Vercel redeploy the site, so no Vercel login or secret is needed.
+# public/feed.json is gitignored, so it is added with -f.
 on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  redeploy:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Vercel deploy
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch feed sources
+        run: npx tsx scripts/build-feed.mts
+      - name: Commit if changed
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "VERCEL_DEPLOY_HOOK secret is not set" >&2
-            exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f public/feed.json
+          if git diff --cached --quiet; then
+            echo "No new feed items."
+            exit 0
           fi
-          curl -fsS -X POST "$HOOK"
+          git commit -m "Refresh feed"
+          git push
