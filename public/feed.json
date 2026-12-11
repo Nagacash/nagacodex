@@ -1,0 +1,713 @@
+[
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "16 ants on a circle",
+    "url": "https://www.youtube.com/shorts/FRxrnyYaNuc",
+    "published": "2026-12-11T14:39:45.000Z",
+    "videoId": "FRxrnyYaNuc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Each Agent Department has 5 core parts",
+    "url": "https://www.youtube.com/shorts/Rtw0icZqKrI",
+    "published": "2026-12-10T21:52:20.000Z",
+    "videoId": "Rtw0icZqKrI",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "Unfathomable intricacy arising from simple expressions",
+    "url": "https://www.youtube.com/shorts/PjoqI7yKpec",
+    "published": "2026-12-10T19:22:53.000Z",
+    "videoId": "PjoqI7yKpec",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "How to train your AI Agents",
+    "url": "https://www.youtube.com/shorts/Ynh1oRoXXM8",
+    "published": "2026-12-10T16:31:49.000Z",
+    "videoId": "Ynh1oRoXXM8",
+    "excerpt": ""
+  },
+  {
+    "source": "Blogs",
+    "author": "Naga Codex",
+    "title": "Prompt injection in email-reading AI agents: a checklist for small businesses",
+    "url": "https://www.nagacodex.cloud/blog/prompt-injection-email-agents-checklist",
+    "published": "2026-12-10T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Prompt injection can turn an AI agent that reads your email against your business. What it is, how the EchoLeak flaw hit Microsoft 365 Copilot, and a 10-point checklist."
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Build a 1-Person Business with AI Agents",
+    "url": "https://www.youtube.com/watch?v=oYPrhYiPaMY",
+    "published": "2026-12-09T20:30:09.000Z",
+    "videoId": "oYPrhYiPaMY",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Hired for one job. Somehow running the entire company😭💀Send this to your coworker,you know the one",
+    "url": "https://www.youtube.com/shorts/1qdcNIcPryg",
+    "published": "2026-12-09T17:35:46.000Z",
+    "videoId": "1qdcNIcPryg",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "How to find viral formats before anyone else",
+    "url": "https://www.youtube.com/shorts/nlhoFF8JOZQ",
+    "published": "2026-12-09T16:30:28.000Z",
+    "videoId": "nlhoFF8JOZQ",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "The secret to going viral in any niche",
+    "url": "https://www.youtube.com/shorts/QW-r_A0oss4",
+    "published": "2026-12-09T13:31:16.000Z",
+    "videoId": "QW-r_A0oss4",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Organic Media vs Paid Ads",
+    "url": "https://www.youtube.com/shorts/lHL3yc7liNQ",
+    "published": "2026-12-09T00:00:11.000Z",
+    "videoId": "lHL3yc7liNQ",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The music of 3blue1brown",
+    "url": "https://www.youtube.com/shorts/tJM1wvycAXg",
+    "published": "2026-12-08T22:26:15.000Z",
+    "videoId": "tJM1wvycAXg",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "How to scale creator programs",
+    "url": "https://www.youtube.com/shorts/Xiz47XgrRCU",
+    "published": "2026-12-08T21:00:08.000Z",
+    "videoId": "Xiz47XgrRCU",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Take a proven format to a new niche",
+    "url": "https://www.youtube.com/shorts/VdBshOWDRFc",
+    "published": "2026-12-08T18:00:14.000Z",
+    "videoId": "VdBshOWDRFc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Dominate Content through Scale",
+    "url": "https://www.youtube.com/shorts/b-KMSH-P6RM",
+    "published": "2026-12-08T15:00:26.000Z",
+    "videoId": "b-KMSH-P6RM",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "*face palm* why didn’t I think of this sooner! Click follow for more career advice",
+    "url": "https://www.youtube.com/shorts/ydHE_ld9l54",
+    "published": "2026-12-08T14:46:34.000Z",
+    "videoId": "ydHE_ld9l54",
+    "excerpt": ""
+  },
+  {
+    "source": "Blogs",
+    "author": "Naga Codex",
+    "title": "AURA, an AI voice receptionist for small businesses",
+    "url": "https://www.nagacodex.cloud/blog/aura-ai-voice-receptionist",
+    "published": "2026-12-08T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "AURA is an AI voice receptionist from Naga Codex in Hamburg. What it does on your website today, what is not ready yet, and how to join the pilot."
+  },
+  {
+    "source": "Blogs",
+    "author": "Naga Codex",
+    "title": "HappyWan: Alibaba's 45-second video model",
+    "url": "https://www.nagacodex.cloud/blog/happywan-alibaba-45-second-ai-video-model",
+    "published": "2026-12-08T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "What Alibaba's new HappyWan video model does, what a clip costs, how to try it, and what is still unproven."
+  },
+  {
+    "source": "Blogs",
+    "author": "Naga Codex",
+    "title": "Punani AI vs OpenCode: a free coding agent made in Germany",
+    "url": "https://www.nagacodex.cloud/blog/punani-ai-vs-opencode",
+    "published": "2026-12-08T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Punani AI and OpenCode ran the same small task on the same free model. Both passed. What differed, and where Punani AI is still behind."
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "100 applications and nothing? Before you send #101, check these 👇",
+    "url": "https://www.youtube.com/shorts/c5IwXdj8Vb0",
+    "published": "2026-12-07T20:36:06.000Z",
+    "videoId": "c5IwXdj8Vb0",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "How to go viral (without getting lucky)",
+    "url": "https://www.youtube.com/watch?v=_EoL9DN3Bx8",
+    "published": "2026-12-07T17:00:03.000Z",
+    "videoId": "_EoL9DN3Bx8",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Applying to jobs, save this video",
+    "url": "https://www.youtube.com/shorts/4YY7JWKwFzc",
+    "published": "2026-12-06T23:59:09.000Z",
+    "videoId": "4YY7JWKwFzc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Upgrade your Voice Agents with Decision Models",
+    "url": "https://www.youtube.com/shorts/ZlUt8FD-G9I",
+    "published": "2026-12-06T15:00:08.000Z",
+    "videoId": "ZlUt8FD-G9I",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "The Voice AI Tech Stack Explained",
+    "url": "https://www.youtube.com/shorts/spxFUe6mCTw",
+    "published": "2026-12-05T21:00:14.000Z",
+    "videoId": "spxFUe6mCTw",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "3 Ways to Build Voice Agents",
+    "url": "https://www.youtube.com/shorts/-cYYlhQEg8Q",
+    "published": "2026-12-05T18:00:36.000Z",
+    "videoId": "-cYYlhQEg8Q",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "4 Steps to selling Voice Agents",
+    "url": "https://www.youtube.com/shorts/MOhOTv1oG6o",
+    "published": "2026-12-05T15:00:00.000Z",
+    "videoId": "MOhOTv1oG6o",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Business analyst, data analyst, systems analyst... CAN SOMEONE EXPLAIN THE  DIFFERENCE?! 😭💀",
+    "url": "https://www.youtube.com/shorts/rX1H2sfyQgo",
+    "published": "2026-12-04T17:00:49.000Z",
+    "videoId": "rX1H2sfyQgo",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "You don’t always need to start over to earn more. Follow  @CareerKarma for more career tips.",
+    "url": "https://www.youtube.com/shorts/aZJfxeKGPzw",
+    "published": "2026-12-03T18:54:24.000Z",
+    "videoId": "aZJfxeKGPzw",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "“ i’m just gonna step out for a sec”😅😅￼",
+    "url": "https://www.youtube.com/shorts/gNOzObxFueI",
+    "published": "2026-12-03T14:15:45.000Z",
+    "videoId": "gNOzObxFueI",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Entry-level job. Four years of experience required. MAKE IT MAKE SENSE 😭💀",
+    "url": "https://www.youtube.com/shorts/tvY6Tb0h3dw",
+    "published": "2026-12-02T19:20:05.000Z",
+    "videoId": "tvY6Tb0h3dw",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Changing careers doesn’t automatically mean starting over. Keep reading",
+    "url": "https://www.youtube.com/shorts/MtO3ugwUAzU",
+    "published": "2026-12-02T14:18:48.000Z",
+    "videoId": "MtO3ugwUAzU",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Basically 🤷 if this is you, it may be time for a career change. Follow us for more 🫰",
+    "url": "https://www.youtube.com/shorts/Tqh9iNO7la8",
+    "published": "2026-12-01T17:55:29.000Z",
+    "videoId": "Tqh9iNO7la8",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "It’s not a job search. It’s ✨research✨",
+    "url": "https://www.youtube.com/shorts/Pg0NaiTFATY",
+    "published": "2026-12-01T14:56:31.000Z",
+    "videoId": "Pg0NaiTFATY",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The three fruits puzzle",
+    "url": "https://www.youtube.com/shorts/jDa0PE8k-5o",
+    "published": "2026-11-30T21:30:49.000Z",
+    "videoId": "jDa0PE8k-5o",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "In my dreams versus reality💀 keep reading if this is you…",
+    "url": "https://www.youtube.com/shorts/fYudRlcahsA",
+    "published": "2026-11-30T21:30:42.000Z",
+    "videoId": "fYudRlcahsA",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "When the salary range has you breaking through barriers you didn’t even know existed🏃💨",
+    "url": "https://www.youtube.com/shorts/9CsrI0j1bhc",
+    "published": "2026-11-28T17:22:23.000Z",
+    "videoId": "9CsrI0j1bhc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "It doesn’t automatically make you the next person in line for a promotion 👀keep reading",
+    "url": "https://www.youtube.com/shorts/YR6RGkoa0sI",
+    "published": "2026-11-27T17:35:44.000Z",
+    "videoId": "YR6RGkoa0sI",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "Send this to your work bestie who's still waiting for an actual number 💀💀💀",
+    "url": "https://www.youtube.com/shorts/0ih0jTHLZU8",
+    "published": "2026-11-26T19:03:27.000Z",
+    "videoId": "0ih0jTHLZU8",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Garry Tan",
+    "title": "When you’ve reached the “well… a paycheck is a paycheck” stage of your career 😭",
+    "url": "https://www.youtube.com/shorts/1gh_lH5JJV0",
+    "published": "2026-11-26T16:24:19.000Z",
+    "videoId": "1gh_lH5JJV0",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+    "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
+    "published": "2026-11-22T02:02:12.000Z",
+    "videoId": "zqzk43bSdDI",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "This algorithm changed how I think about compression | Compression is Intelligence, part 3",
+    "url": "https://www.youtube.com/watch?v=qbsb9DpdZ6s",
+    "published": "2026-11-17T16:43:16.000Z",
+    "videoId": "qbsb9DpdZ6s",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "Encoding the encyclopedia on a rod",
+    "url": "https://www.youtube.com/shorts/0IZcjWtWmDA",
+    "published": "2026-11-17T16:43:03.000Z",
+    "videoId": "0IZcjWtWmDA",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The Sphere Intersection Puzzle",
+    "url": "https://www.youtube.com/shorts/V_uq3v6xK-4",
+    "published": "2026-10-25T14:30:46.000Z",
+    "videoId": "V_uq3v6xK-4",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Why Frontier Models Still Can’t Parse a PDF",
+    "url": "https://www.youtube.com/watch?v=xuczlbVVLsQ",
+    "published": "2026-10-21T14:30:25.000Z",
+    "videoId": "xuczlbVVLsQ",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "There's never been a better time to go into math",
+    "url": "https://www.youtube.com/watch?v=LKrwhjOI8Nc",
+    "published": "2026-10-16T16:15:20.000Z",
+    "videoId": "LKrwhjOI8Nc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "What Happens When You Build Software for Agents",
+    "url": "https://www.youtube.com/watch?v=TyWe_QQtYEU",
+    "published": "2026-10-08T14:30:03.000Z",
+    "videoId": "TyWe_QQtYEU",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "How Valon Is Rebuilding Mortgage Servicing for the AI Era",
+    "url": "https://www.youtube.com/watch?v=ZBDGuT6EGPY",
+    "published": "2026-10-06T18:01:00.000Z",
+    "videoId": "ZBDGuT6EGPY",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The Phone Number puzzle",
+    "url": "https://www.youtube.com/shorts/ausLKMojXaY",
+    "published": "2026-09-25T13:35:02.000Z",
+    "videoId": "ausLKMojXaY",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The last IMO problem AI could not solve",
+    "url": "https://www.youtube.com/shorts/bRQEWPA832A",
+    "published": "2026-09-18T17:14:08.000Z",
+    "videoId": "bRQEWPA832A",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The last IMO problem AI could not solve",
+    "url": "https://www.youtube.com/watch?v=Nbwv5wHQoj0",
+    "published": "2026-09-18T17:12:53.000Z",
+    "videoId": "Nbwv5wHQoj0",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "How Microsoft is Adapting to the AI Era",
+    "url": "https://www.youtube.com/watch?v=LF3EiFt3h9I",
+    "published": "2026-08-21T14:30:35.000Z",
+    "videoId": "LF3EiFt3h9I",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The jumping pegs puzzle",
+    "url": "https://www.youtube.com/shorts/rYyJm1tD3d0",
+    "published": "2026-08-18T14:54:17.000Z",
+    "videoId": "rYyJm1tD3d0",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Cybersecurity in the Agentic Era | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=GfKdcQsaHkQ",
+    "published": "2026-08-18T14:30:10.000Z",
+    "videoId": "GfKdcQsaHkQ",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Datadog CISO on Securing AI Agents at Scale | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=KSYnuCqCL4o",
+    "published": "2026-08-11T14:30:29.000Z",
+    "videoId": "KSYnuCqCL4o",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "The 64 sugar cubes puzzle",
+    "url": "https://www.youtube.com/shorts/6XPlmCDNLNc",
+    "published": "2026-07-24T15:05:39.000Z",
+    "videoId": "6XPlmCDNLNc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
+    "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
+    "published": "2026-07-16T11:56:04.000Z",
+    "videoId": "GlYgs6v2YfU",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "How AI Is Redefining What It Means to Be Creative | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=fPTVrhPp6-s",
+    "published": "2026-06-30T14:30:33.000Z",
+    "videoId": "fPTVrhPp6-s",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "The Case for AI That Improves Itself | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=JJkx8Rp_Trk",
+    "published": "2026-06-24T19:11:19.000Z",
+    "videoId": "JJkx8Rp_Trk",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "How AI Will Rewire Consumer Internet | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=tTv0Hl5xfXw",
+    "published": "2026-06-23T14:00:31.000Z",
+    "videoId": "tTv0Hl5xfXw",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Teaching AI the Language of Design | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=gBukk9LIklc",
+    "published": "2026-06-22T17:30:33.000Z",
+    "videoId": "gBukk9LIklc",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Building Enduring Companies Outside Silicon Valley | Santiago Suárez of Addi",
+    "url": "https://www.youtube.com/watch?v=7616Z13Q6pM",
+    "published": "2026-06-17T14:30:16.000Z",
+    "videoId": "7616Z13Q6pM",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Building the Future of Image Generation with Ideogram's CEO",
+    "url": "https://www.youtube.com/watch?v=MnCBp01Bci8",
+    "published": "2026-06-15T16:37:53.000Z",
+    "videoId": "MnCBp01Bci8",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "How Exa is Building the Perfect Search Engine | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=k6OkMkDdbUY",
+    "published": "2026-06-04T15:04:04.000Z",
+    "videoId": "k6OkMkDdbUY",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Why AI Agents Need Context | Deep Dives with a16z",
+    "url": "https://www.youtube.com/watch?v=fuPgo7YcE7Y",
+    "published": "2026-06-02T14:30:17.000Z",
+    "videoId": "fuPgo7YcE7Y",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "a16z",
+    "title": "Pyramid of Work and The Future of Enterprise Automation | The a16z Show",
+    "url": "https://www.youtube.com/watch?v=APHkp5xI78Y",
+    "published": "2026-06-01T14:30:38.000Z",
+    "videoId": "APHkp5xI78Y",
+    "excerpt": ""
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "OpenClaw, OpenAI and the future",
+    "url": "https://steipete.me/posts/2026/openclaw/",
+    "published": "2026-02-15T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "I'm joining OpenAI to work on bringing agents to everyone. OpenClaw will move to a foundation and stay open and independent."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Shipping at Inference-Speed",
+    "url": "https://steipete.me/posts/2025/shipping-at-inference-speed/",
+    "published": "2025-12-28T11:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Why I stopped reading code and started watching it stream by."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "The Signature Flicker",
+    "url": "https://steipete.me/posts/2025/signature-flicker/",
+    "published": "2025-12-18T00:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Hell froze over. Anthropic fixed Claude Code's signature flicker in their latest update (2.0.72)"
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Just Talk To It - the no-bs Way of Agentic Engineering",
+    "url": "https://steipete.me/posts/just-talk-to-it/",
+    "published": "2025-10-14T09:00:00.000Z",
+    "videoId": null,
+    "excerpt": "A practical guide to working with AI coding agents without the hype."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Claude Code Anonymous",
+    "url": "https://steipete.me/posts/2025/claude-code-anonymous/",
+    "published": "2025-09-09T10:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Introducing Claude Code Anonymous - a new meetup format for full-breadth developers."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Live Coding Session: Building Arena",
+    "url": "https://steipete.me/posts/2025/live-coding-session-building-arena/",
+    "published": "2025-09-06T10:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Watch me build Arena live - a real-time collaborative coding session exploring AI-powered development workflows."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "My Current AI Dev Workflow",
+    "url": "https://steipete.me/posts/2025/optimal-ai-development-workflow/",
+    "published": "2025-08-25T09:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Went fully back to Ghostty, VS Code on the side, and Claude Code as my main driver. Here's what actually works after months of experimentation."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Essential Reading for Agentic Engineers - August 2025",
+    "url": "https://steipete.me/posts/2025/essential-reading-august-2025/",
+    "published": "2025-08-22T01:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Five essential perspectives that cut through AI hype: from developer evolution stages to junior learning crises, productivity reality checks, platform disruption, and MCP server pitfalls."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Just One More Prompt",
+    "url": "https://steipete.me/posts/just-one-more-prompt/",
+    "published": "2025-08-19T08:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Hi, my name is Peter and I'm a Claudoholic. A reflection on AI addiction, extreme work culture, and the blurry line between productivity and obsession in the age of agentic engineering."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Poltergeist: The Ghost That Keeps Your Builds Fresh",
+    "url": "https://steipete.me/posts/2025/poltergeist-ghost-keeps-builds-fresh/",
+    "published": "2025-08-05T14:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Meet Poltergeist: an AI-friendly universal build watcher that auto-detects and rebuilds any project—Swift, Rust, Node.js, CMake, or anything else—the moment you save a file. Zero config, just haunting productivity."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Don't read this Startup Slop",
+    "url": "https://steipete.me/posts/2025/startup-slop/",
+    "published": "2025-08-02T14:00:00.000Z",
+    "videoId": null,
+    "excerpt": "My website was banned from Lobsters as 'startup slop' for using AI agents to help write blog posts. When does tool-assisted writing become slop, and why are we having the wrong conversation about AI in content creation?"
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Essential Reading for Agentic Engineers - July 2025",
+    "url": "https://steipete.me/posts/2025/essential-reading-july-2025/",
+    "published": "2025-08-02T01:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Fresh insights on AI-assisted development: practical experiences with Claude Code and the evolving landscape of full-breadth developers in the age of AI"
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Self-Hosting AI Models After Claude's Usage Limits",
+    "url": "https://steipete.me/posts/2025/self-hosting-ai-models/",
+    "published": "2025-07-31T09:00:00.000Z",
+    "videoId": null,
+    "excerpt": "After Claude Pro changed to weekly limits, I explored self-hosting Qwen3-Coder-480B with 400k context windows. Here's what I learned about costs, alternatives, and why Claude Code still dominates the landscape."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "Logging Privacy Shenanigans",
+    "url": "https://steipete.me/posts/2025/logging-privacy-shenanigans/",
+    "published": "2025-07-29T07:00:00.000Z",
+    "videoId": null,
+    "excerpt": "Apple's logs redact your debugging data as . Here's what actually gets hidden, why old tricks don't work anymore, and the only reliable way to see your logs again."
+  },
+  {
+    "source": "Blogs",
+    "author": "Peter Steinberger",
+    "title": "VibeTunnel's first AI-anniversary",
+    "url": "https://steipete.me/posts/2025/vibetunnel-first-anniversary/",
+    "published": "2025-07-16T19:00:00.000Z",
+    "videoId": null,
+    "excerpt": "It's been one month since we released the first version of VibeTunnel, and since in the AI world time is so much faster, let's call it VibeTunnel's first anniversary!"
+  }
+]
