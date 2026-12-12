@@ -6,35 +6,113 @@
   <title>Impressum — Naga Codex</title>
   <meta name="robots" content="noindex, follow" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; color: #171717; line-height: 1.6; }
-    h1 { font-size: 1.5rem; margin-bottom: 2rem; }
-    h2 { font-size: 1rem; margin-top: 2rem; font-weight: 600; }
-    p { margin: 0.5rem 0; }
-    a { color: #00FF88; }
-    .back { display: inline-block; margin-top: 2rem; font-size: 0.875rem; color: #6b7280; text-decoration: none; }
+    :root {
+      --bg: #070D1A;
+      --panel: #0B1424;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #E8EDF5;
+      --muted: #8B9BB4;
+      --cyber: #00FF88;
+      --culture: #D4A843;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: radial-gradient(ellipse 100% 60% at 50% -10%, rgba(0, 255, 136, 0.07), transparent 55%), var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 13, 26, 0.95);
+    }
+    header .inner {
+      max-width: 760px; margin: 0 auto; padding: 0 24px; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    header a {
+      font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;
+    }
+    header a:hover { color: #fff; }
+    header .brand { color: #fff; letter-spacing: 0.12em; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+    .tag {
+      font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--culture); margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.05; color: #fff; letter-spacing: -0.01em; }
+    .lead { margin: 0 0 40px; color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px 26px; margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 12px; font: 600 11px/1.4 ui-monospace, Menlo, monospace;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyber);
+    }
+    p { margin: 0 0 8px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--cyber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back {
+      display: inline-flex; align-items: center; min-height: 44px; margin-top: 32px;
+      font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .back:hover { color: #fff; text-decoration: none; }
+    footer {
+      border-top: 1px solid var(--line); padding: 20px 24px; color: var(--muted); font-size: 13px;
+    }
+    footer .inner { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: #fff; }
   </style>
 </head>
 <body>
-  <h1>Impressum</h1>
+  <header>
+    <div class="inner">
+      <a class="brand" href="/">Naga Codex</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </div>
+  </header>
 
-  <p>Angaben gemäß §5 TMG</p>
+  <main>
+    <p class="tag">Legal</p>
+    <h1>Impressum</h1>
+    <p class="lead">Angaben gemäß § 5 DDG</p>
 
-  <h2>Verantwortlich für den Inhalt</h2>
-  <p><strong>Maurice Holda</strong></p>
-  <!-- TODO: Straße und Hausnummer eintragen -->
-  <p>[Straße Hausnummer]</p>
-  <p>20[XXX] Hamburg</p>
-  <p>Deutschland</p>
+    <section class="card">
+      <h2>Anbieter</h2>
+      <p><strong>Maurice Holda</strong></p>
+      <p>Einzelunternehmen, Gewerbe angemeldet beim Gewerbeamt Hamburg</p>
+      <p>Bei Schuldts Stift 2</p>
+      <p>20355 Hamburg</p>
+      <p>Deutschland</p>
+    </section>
 
-  <h2>Kontakt</h2>
-  <p>E-Mail: <a href="mailto:maurice@nagacodex.cloud">maurice@nagacodex.cloud</a></p>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p>E-Mail: <a href="mailto:maurice@nagacodex.cloud">maurice@nagacodex.cloud</a></p>
+    </section>
 
-  <h2>Hinweis</h2>
-  <p>
-    Dies ist kein gewerblich eingetragenes Unternehmen (keine GmbH/UG).
-    Verantwortliche Person im Sinne des §55 Abs. 2 RStV: Maurice Holda (Adresse wie oben).
-  </p>
+    <section class="card">
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p class="muted">
+        Maurice Holda, Anschrift wie oben, gemäß § 18 Abs. 2 MStV.
+      </p>
+    </section>
 
-  <a class="back" href="/">← zurück zur Startseite</a>
+    <a class="back" href="/">← zurück zur Startseite</a>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 Maurice Holda / Naga Codex</span>
+      <span><a href="/impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="/datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
 </body>
 </html>
