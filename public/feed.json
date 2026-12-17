@@ -1,6 +1,24 @@
 [
   {
     "source": "YouTube",
+    "author": "Andrej Karpathy",
+    "title": "This solution defies* expectations",
+    "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+    "published": "2026-12-16T22:51:55.000Z",
+    "videoId": "j2OwxOGwadU",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
+    "author": "Greg Isenberg",
+    "title": "Self-Running AI Businesses Are Here with Grok Bot",
+    "url": "https://www.youtube.com/watch?v=14dHmsTnBpk",
+    "published": "2026-12-16T22:00:11.000Z",
+    "videoId": "14dHmsTnBpk",
+    "excerpt": ""
+  },
+  {
+    "source": "YouTube",
     "author": "Garry Tan",
     "title": "Going from a toxic job to a fulfilling one is a change you will never forget. Check out link in bio",
     "url": "https://www.youtube.com/shorts/BC6sdrl6b2Y",
@@ -222,15 +240,6 @@
     "url": "https://www.youtube.com/shorts/VdBshOWDRFc",
     "published": "2026-12-08T18:00:14.000Z",
     "videoId": "VdBshOWDRFc",
-    "excerpt": ""
-  },
-  {
-    "source": "YouTube",
-    "author": "Greg Isenberg",
-    "title": "Dominate Content through Scale",
-    "url": "https://www.youtube.com/shorts/b-KMSH-P6RM",
-    "published": "2026-12-08T15:00:26.000Z",
-    "videoId": "b-KMSH-P6RM",
     "excerpt": ""
   },
   {
@@ -483,15 +492,6 @@
     "url": "https://www.youtube.com/shorts/6XPlmCDNLNc",
     "published": "2026-07-24T15:05:39.000Z",
     "videoId": "6XPlmCDNLNc",
-    "excerpt": ""
-  },
-  {
-    "source": "YouTube",
-    "author": "Andrej Karpathy",
-    "title": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
-    "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
-    "published": "2026-07-16T11:56:04.000Z",
-    "videoId": "GlYgs6v2YfU",
     "excerpt": ""
   },
   {
