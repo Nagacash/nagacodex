@@ -45,8 +45,13 @@ export default function MePage() {
     window.scrollTo(0, 0);
     document.title = 'Naga Codex | Maurice Holda — AI, Film & Web Dev';
 
-    const syncActive = () =>
-      setActiveSectionIndex(getSectionIndexFromScroll(window.scrollY, homeSections.length));
+    let current = 0;
+    const syncActive = () => {
+      const index = getSectionIndexFromScroll(window.scrollY, homeSections.length);
+      if (index !== current) sound.playWhoosh();
+      current = index;
+      setActiveSectionIndex(index);
+    };
     const goToHash = () => {
       const target = resolveKnownHash(window.location.hash);
       if (target) scrollToHashOrSection(target.id, target.index, 'smooth');

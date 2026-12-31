@@ -2,6 +2,8 @@ import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, ty
 import { Link } from 'react-router-dom';
 import { caseStudies } from '../../content/caseStudies';
 import { scrollToSection } from '../../lib/scrollNav';
+import sound from '../../lib/sound';
+import SoundToggle from '../SoundToggle';
 import { apparelUrl } from '../../lib/seo';
 import { SHOTS } from '../../lib/meCamera';
 import fallbackImage from '../../assets/images/me-fullbody.webp';
@@ -49,6 +51,10 @@ export default function CharacterStage({ shot, label }: { shot: 0 | 1 | 2; label
   const onReady = useCallback(() => setReady(true), []);
   const opening = shot === 0;
   const accent = ACCENTS[shot];
+
+  useEffect(() => {
+    if (caption >= 0) sound.playWhoosh();
+  }, [caption]);
 
   // Only screens within one viewport hold a WebGL context.
   useEffect(() => {
@@ -153,6 +159,9 @@ export default function CharacterStage({ shot, label }: { shot: 0 | 1 | 2; label
 
         {opening && (
           <>
+            <div className="absolute left-4 top-20 z-10">
+              <SoundToggle />
+            </div>
             {captions.map((item, i) => {
               const className = `absolute bottom-24 inset-x-4 block rounded-2xl border border-white/15 bg-[#070D1A]/80 p-5 backdrop-blur-md transition-all duration-700 ease-out hover:border-[var(--accent)] focus-visible:border-[var(--accent)] md:bottom-auto md:top-1/2 md:w-[22rem] md:-translate-y-1/2 ${
                 i % 2 ? 'md:left-auto md:right-24' : 'md:left-10 md:right-auto'
