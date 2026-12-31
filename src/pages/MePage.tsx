@@ -43,7 +43,7 @@ export default function MePage() {
   useEffect(() => {
     sound.armMobileAutoplay();
     window.scrollTo(0, 0);
-    document.title = 'Me — Naga Codex | Maurice Holda';
+    document.title = 'Naga Codex | Maurice Holda — AI, Film & Web Dev';
 
     const syncActive = () =>
       setActiveSectionIndex(getSectionIndexFromScroll(window.scrollY, homeSections.length));

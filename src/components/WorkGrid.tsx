@@ -49,6 +49,8 @@ const workflowAreas: WorkflowArea[] = [
     accentClass: 'text-cyber',
     projectLinks: [
       { label: 'Naga Pilot', url: 'https://www.nagapilot.cloud/' },
+      { label: 'Naga Codex Pilot', url: 'https://github.com/Nagacash/naga-codex-pilot' },
+      { label: 'Punani Power Agent', url: 'https://github.com/Nagacash/Punani-Power-Agent' },
       { label: 'Engineering Skills', url: '/skills' },
       { label: 'Factory Skill', url: 'https://github.com/Nagacash/nagacodex-factory-skill' },
       { label: 'Naga IT Creator', url: 'https://github.com/Nagacash/naga-IT-creator' },
