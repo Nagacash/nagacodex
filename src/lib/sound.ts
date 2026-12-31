@@ -18,6 +18,7 @@ class SoundManager {
   private filter: BiquadFilterNode | null = null;
   private listeners = new Set<SoundChangeListener>();
   private mobileAutoplayArmed = false;
+  private lastWhoosh = 0;
   private mobileAutoplayCleanup: (() => void) | null = null;
 
   init() {
@@ -291,6 +292,41 @@ class SoundManager {
 
       osc.start();
       osc.stop(this.ctx.currentTime + 0.46);
+    } catch (e) {}
+  }
+
+  // Soft airy sweep for things scrolling into view; spaced out so fast scrolling stays calm.
+  playWhoosh() {
+    if (!this.isEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastWhoosh < 0.35) return;
+    this.lastWhoosh = now;
+    try {
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+
+      const buffer = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.5, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = this.ctx.createBufferSource();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+      noise.buffer = buffer;
+
+      filter.type = 'bandpass';
+      filter.Q.setValueAtTime(1.2, now);
+      filter.frequency.setValueAtTime(300, now);
+      filter.frequency.exponentialRampToValueAtTime(2200, now + 0.22);
+      filter.frequency.exponentialRampToValueAtTime(500, now + 0.5);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      noise.start();
     } catch (e) {}
   }
 
