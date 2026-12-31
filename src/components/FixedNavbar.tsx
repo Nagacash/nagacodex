@@ -30,7 +30,7 @@ export default function FixedNavbar() {
     >
       <div className="mx-auto w-full overflow-x-auto hide-scrollbar safe-x">
         <div className="flex w-max min-w-full items-center justify-center gap-0.5 px-3 py-2 md:px-4">
-          {sectionLinks.map(([label, idx], position) => {
+          {sectionLinks.map(([label, idx]) => {
             const isActive = activeIndex === idx;
             const accent = getSectionAccentColor(idx);
 
@@ -60,18 +60,7 @@ export default function FixedNavbar() {
               </button>
             );
 
-            // Blog sits right after HOME so it stays visible when the bar scrolls.
-            return position === 1 ? [
-              <a
-                key="blog"
-                href="/blog"
-                onClick={() => sound.playClick()}
-                className="relative font-mono text-[9px] tracking-[0.14em] uppercase transition-colors cursor-pointer px-2 py-2 min-h-[44px] flex items-center justify-center shrink-0 text-[#8B9BB4] hover:text-[#E8EDF5]"
-              >
-                BLOG
-              </a>,
-              button,
-            ] : button;
+            return button;
           })}
 
           <Link
@@ -88,6 +77,13 @@ export default function FixedNavbar() {
           >
             SKILLS
           </Link>
+          <a
+            href="/blog"
+            onClick={() => sound.playClick()}
+            className="relative font-mono text-[9px] tracking-[0.14em] uppercase transition-colors cursor-pointer px-2 py-2 min-h-[44px] flex items-center justify-center shrink-0 text-[#8B9BB4] hover:text-[#E8EDF5]"
+          >
+            BLOG
+          </a>
 
           <button
             type="button"
