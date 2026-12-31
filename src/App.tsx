@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import HomePage from './pages/HomePage';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
@@ -23,7 +22,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<PageFallback label="page" />}>
+              <MePage />
+            </Suspense>
+          }
+        />
         <Route
           path="/skills"
           element={
@@ -48,14 +54,8 @@ export default function App() {
             </Suspense>
           }
         />
-        <Route
-          path="/me"
-          element={
-            <Suspense fallback={<PageFallback label="page" />}>
-              <MePage />
-            </Suspense>
-          }
-        />
+        {/* The 3D page was first published at /me; keep those links working. */}
+        <Route path="/me" element={<Navigate to={{ pathname: '/', hash: window.location.hash }} replace />} />
         <Route
           path="/social/login"
           element={
