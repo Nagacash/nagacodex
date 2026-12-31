@@ -435,3 +435,24 @@
     animation: none;
   }
 }
+
+/* Used by the section ticker on /me. */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* /me only: more air between the blocks inside every section. */
+.me-airy :is(.flex-col, .grid).gap-6 {
+  row-gap: 3rem;
+}
+.me-airy :is(.flex-col, .grid).gap-8 {
+  row-gap: 4rem;
+}
+.me-airy :is(.flex-col, .grid).gap-10 {
+  row-gap: 5rem;
+}
+.me-airy :is(.flex-col, .grid).gap-16 {
+  row-gap: 9rem;
+}
